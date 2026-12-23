@@ -585,6 +585,28 @@
   .it-amt { font-weight: 600; font-variant-numeric: tabular-nums; }
   .empty { color: var(--muted); font-size: 13.5px; padding: 8px 4px; }
 
+  /* Chart */
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; text-transform: none; letter-spacing: 0; }
+  .seg button { border: none; border-radius: 0; padding: 4px 10px; font-size: 12.5px; background: var(--card); color: var(--muted); }
+  .seg button + button { border-left: 1px solid var(--border); }
+  .seg button.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .chart { display: flex; gap: 6px; height: 220px; }
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; border: none; background: none; padding: 0; border-radius: 8px 8px 0 0; cursor: pointer; }
+  .col:hover { background: var(--bg); color: inherit; }
+  .col.cur { background: var(--accent-soft); }
+  .col-track { flex: 1; position: relative; }
+  .stack { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 62%; max-width: 44px; display: flex; flex-direction: column-reverse; border-radius: 6px 6px 0 0; overflow: hidden; transition: height .3s; }
+  .stack div { flex-shrink: 0; }
+  .col-val { position: absolute; left: 0; right: 0; text-align: center; font-size: 11.5px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .col-val.over { color: var(--bad); }
+  .b-line { position: absolute; left: 10%; right: 10%; border-top: 2px dashed var(--muted); opacity: .6; }
+  .col-lbl { text-align: center; font-size: 12px; color: var(--muted); padding: 6px 0 4px; border-top: 1px solid var(--border); white-space: nowrap; }
+  .col.cur .col-lbl { color: var(--accent); font-weight: 700; }
+  @media (max-width: 560px) { .chart.dense .col-val { display: none; } .chart.dense { gap: 2px; } }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .b-src { font-size: 12px; color: var(--muted); font-weight: 300; }
+
   /* Login */
   .login { max-width: 380px; margin: 10vh auto 0; }
   .login .sub { color: var(--muted); margin: 0 0 18px; font-weight: 300; }
@@ -643,6 +665,7 @@
           <div class="stat">
             <div class="lbl">Ngân sách tháng <button class="ghost" id="b-edit">Sửa</button></div>
             <div class="val" id="s-budget">—</div>
+            <div class="b-src" id="b-src"></div>
             <form class="b-form" id="b-form" hidden="">
               <input class="text" id="b-input" placeholder="Ví dụ: 10tr" autocomplete="off">
               <button class="primary" type="submit">Lưu</button>
@@ -676,6 +699,19 @@
       <div class="card span-7">
         <h2>Theo danh mục</h2>
         <div id="cats"></div>
+      </div>
+
+      <div class="card span-12">
+        <h2>
+          Chi tiêu theo tháng
+          <span class="seg" id="range">
+            <button type="button" data-r="6">6 tháng</button>
+            <button type="button" data-r="12">12 tháng</button>
+          </span>
+        </h2>
+        <div class="chart" id="chart"></div>
+        <div class="legend" id="legend"></div>
+        <div class="hint" id="chart-hint"></div>
       </div>
 
       <div class="card span-12">
@@ -741,10 +777,14 @@ function toast(msg, bad) {
   clearTimeout(toast.timer); toast.timer = setTimeout(() => (t.className = "toast"), 2500);
 }
 
+/* localStorage có thể bị chặn (chế độ riêng tư, iframe) → không để cả app bị lỗi */
+const lsGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+
 const now0 = new Date();
 const state = {
   session: null, y: now0.getFullYear(), m: now0.getMonth(),
-  items: [], budget: 0, editing: null, filter: null, cat: CONFIG.categories[0].id,
+  items: [], budgets: [], summary: [], range: Number(lsGet("ct.range")) || 6, editing: null, filter: null, cat: CONFIG.categories[0].id,
 };
 
 /* ---------- Khởi tạo Supabase & đăng nhập ---------- */
@@ -784,34 +824,56 @@ $("login-form").onsubmit = async (e) => {
 $("logout").onclick = () => { state.items = []; sb.auth.signOut(); };
 
 /* ---------- Tải dữ liệu ---------- */
+const mIdx = (y, m) => y * 12 + m;
+const mKey = (i) => `${Math.floor(i / 12)}-${pad((i % 12) + 1)}-01`;
+const mName = (key) => `tháng ${Number(key.slice(5, 7))}/${key.slice(0, 4)}`;
+
+/* Biểu đồ kết thúc ở tháng hiện tại; chỉ dịch đi khi tháng đang xem nằm ngoài khoảng */
+function chartEnd() {
+  const n = new Date(), now = mIdx(n.getFullYear(), n.getMonth()), v = mIdx(state.y, state.m);
+  return v <= now && v > now - state.range ? now : v;
+}
+
+/* Ngân sách của tháng i: lấy của chính tháng đó, nếu chưa đặt thì dùng tháng gần nhất trước đó */
+function budgetFor(i) {
+  const key = mKey(i); let found = null;
+  for (const b of state.budgets) { if (b.month <= key) found = b; else break; }
+  return found ? { amount: found.amount, from: found.month, exact: found.month === key } : { amount: 0, from: null, exact: false };
+}
+
 async function load() {
-  const start = `${state.y}-${pad(state.m + 1)}-01`;
-  const end = ymd(new Date(state.y, state.m + 1, 1));
+  const v = mIdx(state.y, state.m), endI = chartEnd();
   $("month-label").textContent = `Tháng ${state.m + 1}/${state.y}`;
   $("list").innerHTML = `<div class="empty">Đang tải…</div>`;
-  const [ex, st] = await Promise.all([
+  const [ex, bd, sm] = await Promise.all([
     sb.from("expenses").select("id,amount,category,note,spent_on,created_at")
-      .gte("spent_on", start).lt("spent_on", end)
+      .gte("spent_on", mKey(v)).lt("spent_on", mKey(v + 1))
       .order("spent_on", { ascending: false }).order("created_at", { ascending: false }),
-    sb.from("settings").select("monthly_budget").maybeSingle(),
+    sb.from("budgets").select("month,amount").order("month"),
+    sb.from("monthly_summary").select("month,category,total")
+      .gte("month", mKey(endI - state.range + 1)).lt("month", mKey(endI + 1)),
   ]);
-  if (ex.error) {
-    toast("Lỗi tải dữ liệu: " + ex.error.message, true);
-    $("list").innerHTML = `<div class="empty">Không tải được dữ liệu.</div>`;
+  const err = ex.error || bd.error || sm.error;
+  if (err) {
+    const tip = /budgets|monthly_summary/.test(err.message) ? " (đã chạy migration-002.sql chưa?)" : "";
+    toast("Lỗi tải dữ liệu: " + err.message + tip, true);
+    $("list").innerHTML = `<div class="empty">Không tải được dữ liệu.${tip}</div>`;
     return;
   }
   state.items = ex.data || [];
-  state.budget = Number(st.data?.monthly_budget || 0);
+  state.budgets = (bd.data || []).map((b) => ({ month: b.month, amount: Number(b.amount) }));
+  state.summary = sm.data || [];
   render();
 }
-const render = () => { renderSummary(); renderCats(); renderList(); };
+const render = () => { renderSummary(); renderCats(); renderChart(); renderList(); };
 
 /* ---------- Tổng quan ---------- */
 function renderSummary() {
   const spent = state.items.reduce((s, x) => s + Number(x.amount), 0);
-  const b = state.budget, left = b - spent;
+  const bf = budgetFor(mIdx(state.y, state.m)), b = bf.amount, left = b - spent;
   $("s-spent").textContent = fmt(spent);
   $("s-budget").textContent = b ? fmt(b) : "Chưa đặt";
+  $("b-src").textContent = b && !bf.exact ? "Lấy theo " + mName(bf.from) : "";
   $("s-left").textContent = b ? (left >= 0 ? fmt(left) : "Vượt " + fmt(-left)) : "—";
   $("s-left").className = "val" + (b && left < 0 ? " neg" : "");
   const pct = b ? (spent / b) * 100 : 0;
@@ -833,20 +895,23 @@ function renderSummary() {
 }
 
 $("b-edit").onclick = () => {
-  const f = $("b-form"); f.hidden = !f.hidden; $("s-budget").hidden = !f.hidden;
-  if (!f.hidden) { $("b-input").value = state.budget ? state.budget.toLocaleString("vi-VN") : ""; $("b-input").focus(); }
+  const f = $("b-form"); f.hidden = !f.hidden; $("s-budget").hidden = !f.hidden; $("b-src").hidden = !f.hidden;
+  if (!f.hidden) { const cur = budgetFor(mIdx(state.y, state.m)).amount; $("b-input").value = cur ? cur.toLocaleString("vi-VN") : ""; $("b-input").focus(); }
 };
 $("b-form").onsubmit = async (e) => {
   e.preventDefault();
   const raw = $("b-input").value.trim();
   const v = raw === "" ? 0 : parseAmount(raw);
   if (v === null || v < 0) return toast("Số tiền không hợp lệ", true);
-  const { error } = await sb.from("settings").upsert({
-    user_id: state.session.user.id, monthly_budget: v, updated_at: new Date().toISOString(),
-  });
+  const month = mKey(mIdx(state.y, state.m));
+  const { error } = await sb.from("budgets").upsert(
+    { user_id: state.session.user.id, month, amount: v, updated_at: new Date().toISOString() },
+    { onConflict: "user_id,month" });
   if (error) return toast("Lỗi: " + error.message, true);
-  state.budget = v; $("b-form").hidden = true; $("s-budget").hidden = false;
-  renderSummary(); toast("Đã lưu ngân sách");
+  state.budgets = state.budgets.filter((x) => x.month !== month).concat({ month, amount: v })
+    .sort((a, b) => (a.month < b.month ? -1 : 1));
+  $("b-form").hidden = true; $("s-budget").hidden = false; $("b-src").hidden = false;
+  renderSummary(); renderChart(); toast(`Đã lưu ngân sách tháng ${state.m + 1}/${state.y}`);
 };
 
 /* ---------- Theo danh mục ---------- */
@@ -872,6 +937,84 @@ function renderCats() {
     box.appendChild(row);
   });
 }
+
+/* ---------- Biểu đồ nhiều tháng ---------- */
+const fmtShort = (n) => n >= 1e6 ? (Math.round(n / 1e5) / 10).toLocaleString("vi-VN") + "tr"
+  : n >= 1e3 ? Math.round(n / 1e3) + "k" : String(Math.round(n));
+
+function renderChart() {
+  document.querySelectorAll("#range button").forEach((b) => b.classList.toggle("on", Number(b.dataset.r) === state.range));
+  const endI = chartEnd(), cur = mIdx(state.y, state.m);
+  const by = {};
+  state.summary.forEach((r) => { const o = (by[r.month] ||= {}); o[r.category] = (o[r.category] || 0) + Number(r.total); });
+  const known = CONFIG.categories.map((c) => c.id);
+  const extra = [...new Set(state.summary.map((r) => r.category))].filter((id) => !known.includes(id));
+  const order = [...known, ...extra];
+
+  const cols = [];
+  for (let i = endI - state.range + 1; i <= endI; i++) {
+    const cats = by[mKey(i)] || {};
+    cols.push({ i, cats, total: Object.values(cats).reduce((a, b) => a + b, 0), budget: budgetFor(i).amount });
+  }
+  const max = Math.max(1, ...cols.map((c) => Math.max(c.total, c.budget))) * 1.15;
+
+  const box = $("chart"); box.innerHTML = ""; box.classList.toggle("dense", state.range > 6);
+  cols.forEach((c, k) => {
+    const y = Math.floor(c.i / 12), m = c.i % 12;
+    const col = document.createElement("button");
+    col.type = "button"; col.className = "col" + (c.i === cur ? " cur" : "");
+    const track = document.createElement("div"); track.className = "col-track";
+    if (c.total) {
+      const st = document.createElement("div"); st.className = "stack";
+      st.style.height = (c.total / max) * 100 + "%";
+      order.forEach((id) => {
+        if (!c.cats[id]) return;
+        const seg = document.createElement("div");
+        seg.style.height = (c.cats[id] / c.total) * 100 + "%"; seg.style.background = catOf(id).color;
+        st.appendChild(seg);
+      });
+      const val = document.createElement("div");
+      val.className = "col-val" + (c.budget && c.total > c.budget ? " over" : "");
+      val.style.bottom = `calc(${(c.total / max) * 100}% + 3px)`; val.textContent = fmtShort(c.total);
+      track.append(st, val);
+    }
+    if (c.budget) {
+      const bl = document.createElement("div"); bl.className = "b-line";
+      bl.style.bottom = (c.budget / max) * 100 + "%"; track.appendChild(bl);
+    }
+    const lbl = document.createElement("div"); lbl.className = "col-lbl";
+    lbl.textContent = "T" + (m + 1) + (m === 0 || k === 0 ? "/" + String(y).slice(2) : "");
+    const lines = [`Tháng ${m + 1}/${y}: ${fmt(c.total)}` + (c.budget ? ` / ngân sách ${fmt(c.budget)}` : "")];
+    order.forEach((id) => { if (c.cats[id]) lines.push(`${catOf(id).name}: ${fmt(c.cats[id])}`); });
+    col.title = lines.join("\n");
+    col.append(track, lbl);
+    col.onclick = () => { state.y = y; state.m = m; state.filter = null; load(); };
+    box.appendChild(col);
+  });
+
+  const used = order.filter((id) => cols.some((c) => c.cats[id]));
+  const lg = $("legend"); lg.innerHTML = "";
+  used.forEach((id) => {
+    const sp = document.createElement("span"); sp.innerHTML = `<span class="dot"></span><span></span>`;
+    sp.firstChild.style.background = catOf(id).color; sp.lastChild.textContent = catOf(id).name; lg.appendChild(sp);
+  });
+
+  const data = cols.filter((c) => c.total > 0);
+  let hint = "Chưa có khoản chi nào trong khoảng này.";
+  if (data.length) {
+    const avg = data.reduce((s, c) => s + c.total, 0) / data.length;
+    const top = data.reduce((a, b) => (b.total > a.total ? b : a));
+    const over = data.filter((c) => c.budget && c.total > c.budget).length;
+    hint = `Trung bình ${fmtRound(avg)}/tháng · Cao nhất tháng ${(top.i % 12) + 1}/${Math.floor(top.i / 12)}: ${fmt(top.total)}`
+      + (over ? ` · Vượt ngân sách ${over} tháng` : "");
+  }
+  if (cols.some((c) => c.budget)) hint += ". Nét đứt là ngân sách.";
+  $("chart-hint").textContent = hint + " Bấm vào cột để xem tháng đó.";
+}
+document.querySelectorAll("#range button").forEach((b) => (b.onclick = () => {
+  const r = Number(b.dataset.r); if (r === state.range) return;
+  state.range = r; lsSet("ct.range", r); load();
+}));
 
 /* ---------- Danh sách ---------- */
 function renderList() {

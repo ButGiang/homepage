@@ -695,24 +695,19 @@ const appEls = CONFIG.apps.map((app) => {
 });
 
 async function wake(el) {
-  const t0 = performance.now();
   el.dot.className = "dot waking";
-  const timer = setInterval(() => {
-    el.st.textContent = `Đang đánh thức… ${Math.round((performance.now() - t0) / 1000)}s`;
-  }, 1000);
-  el.st.textContent = "Đang kiểm tra…";
+  el.st.textContent = "Đang khởi động…";
   const ctrl = new AbortController();
   const to = setTimeout(() => ctrl.abort(), CONFIG.wakeTimeoutSeconds * 1000);
   try {
     // no-cors: không đọc được nội dung, nhưng request hoàn tất = server đã phản hồi
     await fetch(el.app.url, { mode: "no-cors", cache: "no-store", signal: ctrl.signal });
-    const s = Math.round((performance.now() - t0) / 1000);
     el.dot.className = "dot up";
-    el.st.textContent = s <= 3 ? "Đang chạy" : `Sẵn sàng (đã đánh thức sau ${s}s)`;
+    el.st.textContent = "Sẵn sàng";
   } catch (e) {
     el.dot.className = "dot down";
     el.st.textContent = e.name === "AbortError" ? "Quá lâu không phản hồi" : "Không kết nối được";
-  } finally { clearInterval(timer); clearTimeout(to); }
+  } finally { clearTimeout(to); }
 }
 const wakeAll = () => appEls.forEach(wake);
 wakeAll();

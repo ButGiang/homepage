@@ -17,8 +17,13 @@ jobs:
         include:
           - name: media-vault
             db_secret_name: VAULT_DATABASE_URL
+            dump_args: ""
           - name: bodyfit
             db_secret_name: BODYFIT_DATABASE_URL
+            dump_args: ""
+          - name: chi-tieu
+            db_secret_name: SUPABASE_DATABASE_URL
+            dump_args: "-n public"   # chỉ lấy bảng của app, bỏ các schema hệ thống của Supabase
 
     steps:
       - name: Cài pg_dump ${{ env.PG_VERSION }}
@@ -40,7 +45,7 @@ jobs:
           fi
           FILE="${{ matrix.name }}-$(date -u +%Y-%m-%d).dump"
           pg_dump --version
-          pg_dump "$DATABASE_URL" -Fc --no-owner --no-acl -f "$FILE"
+          pg_dump "$DATABASE_URL" -Fc --no-owner --no-acl ${{ matrix.dump_args }} -f "$FILE"
           echo "FILE=$FILE" >> "$GITHUB_ENV"
           echo "Kích thước: $(du -h "$FILE" | cut -f1)"
           echo "Số bảng có dữ liệu: $(pg_restore --list "$FILE" | grep -c 'TABLE DATA' || true)"

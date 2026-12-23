@@ -5,6 +5,9 @@ on:
     - cron: "0 19 * * 6"   # 02:00 sáng Chủ nhật giờ Việt Nam (19:00 UTC thứ Bảy)
   workflow_dispatch:        # cho phép bấm chạy tay để thử
 
+env:
+  PG_VERSION: "18"          # phải >= phiên bản Postgres trên Neon
+
 jobs:
   backup:
     runs-on: ubuntu-latest
@@ -18,12 +21,13 @@ jobs:
             db_secret_name: BODYFIT_DATABASE_URL
 
     steps:
-      - name: Cài pg_dump 17
+      - name: Cài pg_dump ${{ env.PG_VERSION }}
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq postgresql-common
           sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
-          sudo apt-get install -y -qq postgresql-client-17
+          sudo apt-get install -y -qq postgresql-client-${PG_VERSION}
+          echo "/usr/lib/postgresql/${PG_VERSION}/bin" >> "$GITHUB_PATH"
 
       - name: Sao lưu ${{ matrix.name }}
         env:
@@ -35,10 +39,11 @@ jobs:
             exit 1
           fi
           FILE="${{ matrix.name }}-$(date -u +%Y-%m-%d).dump"
-          /usr/lib/postgresql/17/bin/pg_dump "$DATABASE_URL" -Fc --no-owner --no-acl -f "$FILE"
+          pg_dump --version
+          pg_dump "$DATABASE_URL" -Fc --no-owner --no-acl -f "$FILE"
           echo "FILE=$FILE" >> "$GITHUB_ENV"
           echo "Kích thước: $(du -h "$FILE" | cut -f1)"
-          echo "Số bảng có dữ liệu: $(/usr/lib/postgresql/17/bin/pg_restore --list "$FILE" | grep -c 'TABLE DATA' || true)"
+          echo "Số bảng có dữ liệu: $(pg_restore --list "$FILE" | grep -c 'TABLE DATA' || true)"
 
       # Repo public: ai đăng nhập GitHub cũng tải được artifact, nên BẮT BUỘC mã hóa
       - name: Mã hóa file sao lưu

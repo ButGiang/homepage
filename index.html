@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+<meta charset="UTF-8"><style id="qw-theme">:root {
+  --color-bg: #faf9fc !important;
+  --color-text: #131920 !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: clamp(888px, 50vw, 1200px) !important;
+  --color-navbar-bg: #f9f9fb !important;
+  --color-navbar-fg: #131920 !important;
+  --color-navbar-divider: #0000001f !important;
+  --color-leftnav-bg: #fff !important;
+  --color-bg-chat-view: #f9f9fb !important;
+  --color-bg-secondary: #fff !important;
+  --color-bg-tertiary: #f9fafb !important;
+  --color-bg-hover: #f3f4f6 !important;
+  --color-surface: #f9fafb !important;
+  --color-surface-hover: #f3f4f6 !important;
+  --color-surface-active: #e5e7eb !important;
+  --color-border: #0000001f !important;
+  --color-border-light: #0000000f !important;
+  --color-border-strong: #d1d5db !important;
+  --background-toggle-off-default: #fff0 !important;
+  --color-primary: #4200db !important;
+  --color-primary-dark: #35009e !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: #e8e6ff !important;
+  --color-primary-hover-border: #35009e !important;
+  --color-nav-icon-active: #4200db !important;
+  --color-nav-hover-border: #4200db !important;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-focus-ring: #4200db !important;
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #4200db 12%, #faf9fc) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #4200db !important;
+  --color-accent-foreground: #4200db !important;
+  --color-accent-dark: #35009e !important;
+  --color-accent-light: #e8e6ff !important;
+  --color-accent-inverse: #fff !important;
+  --color-link: #4200db !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: #e8e6ff !important;
+  --color-primary-bg-solid: #e8e6ff !important;
+  --color-user-bubble: #f3f3f7 !important;
+  --color-user-bubble-text: #131920 !important;
+  --color-text-secondary: #5e5e5e !important;
+  --color-text-tertiary: #656871 !important;
+  --color-text-muted: #656871 !important;
+  --color-text-on-primary: #fff !important;
+  --color-success: #00802f !important;
+  --color-success-dark: #00471e !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #e6f5eb !important;
+  --color-success-border: #b3d9bf !important;
+  --color-success-foreground: #00802f !important;
+  --color-success-dark-foreground: #00471e !important;
+  --color-success-text: #00471e !important;
+  --color-error: #db0000 !important;
+  --color-error-dark: #700000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #ffe0e0 !important;
+  --color-error-bg: #fceaea !important;
+  --color-error-border: #f2cccc !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #db0000 !important;
+  --color-error-dark-foreground: #700000 !important;
+  --color-error-inverse: #fff !important;
+  --color-error-text: #700000 !important;
+  --color-warning: #f2b100 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #fef7e6 !important;
+  --color-warning-border: #f9dfa3 !important;
+  --color-warning-foreground: #f2b100 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #006ce0 !important;
+  --color-info-dark: #002a66 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #ebf3fc !important;
+  --color-info-border: #b3d1f0 !important;
+  --color-info-foreground: #006ce0 !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #fff !important;
+  --color-overlay: #00000080 !important;
+  --color-shadow: #00000014 !important;
+  --color-hover: #0000000d !important;
+  --color-tooltip-bg: #000000d9 !important;
+  --color-tooltip-text: #fff !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #db0000 !important;
+  --color-voice-red-dark: #700000 !important;
+  --color-voice-amber: #f2b100 !important;
+  --color-voice-purple-glow: #4200db66 !important;
+  --color-voice-red-glow: #db000066 !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px #0000000d !important;
+  --shadow-md: 0 4px 12px #00000014 !important;
+  --shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --color-success-bg-solid: #d9ffd6 !important;
+  --color-error-bg-solid: #ffe0e0 !important;
+  --color-error-border-solid: #ffe0e0 !important;
+  --color-warning-bg-solid: #fffbbd !important;
+  --color-warning-text: #573a00 !important;
+  --color-info-bg-solid: #d1f1ff !important;
+  --color-info-bg-solid-alt: #d1f1ff !important;
+  --color-info-text: #002a66 !important;
+  --color-info-text-alt: #002a66 !important;
+  --color-emerald: #10b981 !important;
+  --color-teal: #4ecdc4 !important;
+  --color-code-bg: #f3f3f7 !important;
+  --color-code-header-bg: #f1f3f5 !important;
+  --color-code-text: #24292e !important;
+  --color-code-border: #e1e4e8 !important;
+  --color-code-muted: #6a737d !important;
+  --color-inline-code-bg: #f3f3f7 !important;
+  --color-inline-code-text: #24292e !important;
+  --color-inline-code-border: #e1e4e8 !important;
+  --color-scrollbar-thumb: #d1d5db !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #4338ca !important;
+  --qs-data-cat-02: #d97706 !important;
+  --qs-data-cat-03: #0891b2 !important;
+  --qs-data-cat-04: #8b5cf6 !important;
+  --qs-data-cat-05: #15803d !important;
+  --qs-data-cat-06: #0c4a6e !important;
+  --qs-data-cat-07: #d946ef !important;
+  --qs-data-cat-08: #65a30d !important;
+  --qs-data-cat-09: #1d4ed8 !important;
+  --qs-data-cat-10: #831843 !important;
+  --qs-data-cat-11: #c2410c !important;
+  --qs-data-cat-12: #115e59 !important;
+  --qs-data-cat-other: #737373 !important;
+  --qs-content: #fff !important;
+  --qs-main: #f9f9fb !important;
+  --qs-primary-foreground: #131920 !important;
+  --qs-secondary-foreground: #656871 !important;
+  --qs-tertiary-foreground: #656871 !important;
+  --qs-placeholder-foreground: #656871 !important;
+  --qs-divider: #dedee3 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #b4b4bb !important;
+  --qs-neutral-gray-50: #f9fafb !important;
+  --qs-tertiary-background: #f9fafb !important;
+  --qs-action-hover: #f3f3f7 !important;
+  --qs-primary-default: #4200db !important;
+  --qs-primary-dark: #35009e !important;
+  --qs-primary-medium: #8575ff !important;
+  --qs-primary-light: #e8e6ff !important;
+  --qs-primary-inverse: #fff !important;
+  --qs-success-default: #00802f !important;
+  --qs-success-dark: #00471e !important;
+  --qs-success-light: #d9ffd6 !important;
+  --qs-error-default: #db0000 !important;
+  --qs-error-dark: #700000 !important;
+  --qs-warning-default: #f2b100 !important;
+  --qs-warning-dark: #573a00 !important;
+  --qs-warning-light: #fffbbd !important;
+  --qs-info-default: #006ce0 !important;
+  --qs-info-dark: #002a66 !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #e8e6ff !important;
+  --qs-action-active-hover: #b2a8ff !important;
+  --qs-action-disabled: #f3f3f7 !important;
+  --qs-active-border: #4200db !important;
+  --qs-application-navbar: #4200db !important;
+  --qs-application-navbar-dark: #35009e !important;
+  --qs-application-navbar-foreground: #fff !important;
+  --qs-application-navbar-light: #e8e6ff !important;
+  --qs-automation-dark: #660052 !important;
+  --qs-automation-default: #d600ba !important;
+  --qs-automation-light: #ffe0fb !important;
+  --qs-automation-medium: #b3008f !important;
+  --qs-automation-soft: #ff94f1 !important;
+  --qs-avatar-blue-bg: #d1f1ff !important;
+  --qs-avatar-blue-fg: #002a66 !important;
+  --qs-avatar-fuchsia-bg: #fce6ff !important;
+  --qs-avatar-fuchsia-fg: #590066 !important;
+  --qs-avatar-green-bg: #d9ffd6 !important;
+  --qs-avatar-green-fg: #00471e !important;
+  --qs-avatar-neutral-bg: #dedee3 !important;
+  --qs-avatar-neutral-fg: #131920 !important;
+  --qs-avatar-orange-bg: #ffe0d6 !important;
+  --qs-avatar-orange-fg: #661800 !important;
+  --qs-avatar-pink-bg: #ffe0fb !important;
+  --qs-avatar-pink-fg: #660052 !important;
+  --qs-avatar-primary-bg: #e8e6ff !important;
+  --qs-avatar-primary-fg: #35009e !important;
+  --qs-avatar-red-bg: #ffe0e0 !important;
+  --qs-avatar-red-fg: #700000 !important;
+  --qs-avatar-violet-bg: #f2e5ff !important;
+  --qs-avatar-violet-fg: #45008a !important;
+  --qs-avatar-yellow-bg: #fffbbd !important;
+  --qs-avatar-yellow-fg: #573a00 !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #fff !important;
+  --qs-brand-foreground: #131920 !important;
+  --qs-brand-navbar: #131920 !important;
+  --qs-brand-navbar-dark: #000 !important;
+  --qs-brand-navbar-foreground: #fff !important;
+  --qs-brand-navbar-light: #dedee3 !important;
+  --qs-coachmark: #006ce0 !important;
+  --qs-connection-dark: #661800 !important;
+  --qs-connection-default: #db3300 !important;
+  --qs-connection-light: #ffe0d6 !important;
+  --qs-connection-soft: #ff997a !important;
+  --qs-content-inverse: #333843 !important;
+  --qs-content-inverse-active: #131920 !important;
+  --qs-contrast-foreground: #131920 !important;
+  --qs-control-selected-bg: #4200db !important;
+  --qs-control-selected-hover-bg: #35009e !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #4338ca !important;
+  --qs-data-categorical-02: #d97706 !important;
+  --qs-data-categorical-03: #0891b2 !important;
+  --qs-data-categorical-04: #8b5cf6 !important;
+  --qs-data-categorical-05: #15803d !important;
+  --qs-data-categorical-06: #0c4a6e !important;
+  --qs-data-categorical-07: #d946ef !important;
+  --qs-data-categorical-08: #65a30d !important;
+  --qs-data-categorical-09: #1d4ed8 !important;
+  --qs-data-categorical-10: #831843 !important;
+  --qs-data-categorical-11: #c2410c !important;
+  --qs-data-categorical-12: #115e59 !important;
+  --qs-data-categorical-other: #737373 !important;
+  --qs-data-divergent-negative: #ea580c !important;
+  --qs-data-divergent-positive: #4f46e5 !important;
+  --qs-data-divergent-red-green-negative: #dc2626 !important;
+  --qs-data-divergent-red-green-positive: #16a34a !important;
+  --qs-data-missing: #d4d4d4 !important;
+  --qs-data-sentiment-neutral: #737373 !important;
+  --qs-data-sentiment-warning: #9e6900 !important;
+  --qs-data-sequential-duochromatic-high: #1e1b4b !important;
+  --qs-data-sequential-duochromatic-low: #8b5cf6 !important;
+  --qs-data-sequential-monochromatic-high: #4f46e5 !important;
+  --qs-default-badge: #b4b4bb !important;
+  --qs-default-badge-dot: #656871 !important;
+  --qs-dimension: #4200db !important;
+  --qs-dimension-experimental: #4200db !important;
+  --qs-dimension-experimental-foreground: #4200db !important;
+  --qs-dimension-foreground: #fff !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #dedee3 !important;
+  --qs-disabled-foreground: #b4b4bb !important;
+  --qs-divider-light: #f3f3f7 !important;
+  --qs-error-active-border: #db0000 !important;
+  --qs-error-border: #ffe0e0 !important;
+  --qs-error-foreground: #db0000 !important;
+  --qs-error-inverse: #fff !important;
+  --qs-error-light: #ffe0e0 !important;
+  --qs-error-medium: #900 !important;
+  --qs-error-soft: #ff9e9e !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #ffe0fb !important;
+  --qs-gradient-automation-medium-stop: #b3008f !important;
+  --qs-gradient-automation-stop: #d600ba !important;
+  --qs-gradient-connection-light-stop: #ffe0d6 !important;
+  --qs-gradient-connection-stop: #db3300 !important;
+  --qs-gradient-insight-light-stop: #fce6ff !important;
+  --qs-gradient-insight-stop: #a000b8 !important;
+  --qs-gradient-visualization-light-stop: #f2e5ff !important;
+  --qs-gradient-visualization-stop: #7300e5 !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #fff, transparent 60%) !important;
+  --qs-hover-border: #333843 !important;
+  --qs-info-inverse: #fff !important;
+  --qs-info-light: #d1f1ff !important;
+  --qs-info-medium: #003b8f !important;
+  --qs-info-soft: #75cfff !important;
+  --qs-insight-dark: #590066 !important;
+  --qs-insight-default: #a000b8 !important;
+  --qs-insight-light: #fce6ff !important;
+  --qs-insight-soft: #f299ff !important;
+  --qs-main-foreground: #131920 !important;
+  --qs-main-secondary-foreground: #656871 !important;
+  --qs-measure: #00802f !important;
+  --qs-measure-experimental: #f2b100 !important;
+  --qs-measure-experimental-foreground: #f2b100 !important;
+  --qs-measure-foreground: #fff !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #000 !important;
+  --qs-neutral-dark: #333843 !important;
+  --qs-neutral-deep: #656871 !important;
+  --qs-neutral-default: #dedee3 !important;
+  --qs-neutral-light: #f3f3f7 !important;
+  --qs-neutral-lightest: #f9f9fb !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #131920 !important;
+  --qs-neutral-white: #fff !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: transparent !important;
+  --qs-primary-inverse-foreground: #fff !important;
+  --qs-primary-soft: #b2a8ff !important;
+  --qs-progress-active: #4200db !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #dedee3 !important;
+  --qs-secondary-dark: #b4b4bb !important;
+  --qs-secondary-light: #f3f3f7 !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #fff !important;
+  --qs-success-medium: #005c26 !important;
+  --qs-success-soft: #aeffa8 !important;
+  --qs-tag-default: #dedee3 !important;
+  --qs-tag-soft-border: #b4b4bb !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #45008a !important;
+  --qs-visualization-default: #7300e5 !important;
+  --qs-visualization-light: #f2e5ff !important;
+  --qs-visualization-soft: #d4a8ff !important;
+  --qs-warning-experimental: #f2b100 !important;
+  --qs-warning-experimental-light: #fffbbd !important;
+  --qs-warning-experimental-light-foreground: #fffbbd !important;
+  --qs-warning-inverse: #573a00 !important;
+  --qs-warning-medium: #8a5a00 !important;
+  --qs-warning-soft: #ffed4d !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trang chủ của Giang</title>
+<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='.9em' font-size='90'&gt;🏠&lt;/text&gt;&lt;/svg&gt;">
+<style>
+  :root {
+    --bg: #f4f5f7; --card: #ffffff; --text: #1d2129; --muted: #6b7280;
+    --border: #e5e7eb; --accent: #4f46e5; --accent-soft: #eef2ff;
+    --ok: #16a34a; --warn: #d97706; --bad: #dc2626; --radius: 14px;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --card: #181b22; --text: #e6e8ec; --muted: #9aa1ad;
+      --border: #2a2f3a; --accent: #818cf8; --accent-soft: #23264a;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    font-size: 15px; line-height: 1.5;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 48px; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  h1 { margin: 0; font-size: 28px; font-weight: 650; }
+  .sub { color: var(--muted); margin-top: 2px; }
+  .clock { font-size: 40px; font-weight: 300; font-variant-numeric: tabular-nums; letter-spacing: -1px; }
+  form.search { margin-bottom: 20px; }
+  form.search input {
+    width: 100%; padding: 13px 18px; font-size: 16px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--card); color: var(--text); outline: none; box-shadow: var(--shadow);
+  }
+  form.search input:focus { border-color: var(--accent); }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(12, 1fr); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); min-width: 0; }
+  .span-6 { grid-column: span 6; } .span-4 { grid-column: span 4; } .span-8 { grid-column: span 8; } .span-12 { grid-column: span 12; }
+  @media (max-width: 820px) { .span-6, .span-4, .span-8 { grid-column: span 12; } }
+  .card h2 { margin: 0 0 12px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+  a { color: inherit; }
+
+  /* App cards */
+  a.app { display: flex; gap: 14px; align-items: center; text-decoration: none; transition: transform .12s, border-color .12s; }
+  a.app:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .app .icon { font-size: 30px; width: 54px; height: 54px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); border-radius: 12px; flex-shrink: 0; }
+  .app .name { font-weight: 600; font-size: 17px; }
+  .app .desc { color: var(--muted); font-size: 13px; }
+  .status { margin-top: 4px; font-size: 12.5px; display: flex; align-items: center; gap: 6px; color: var(--muted); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .dot.waking { background: var(--warn); animation: pulse 1s infinite; }
+  .dot.up { background: var(--ok); } .dot.down { background: var(--bad); }
+  @keyframes pulse { 50% { opacity: .3; } }
+
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .links a { text-decoration: none; padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; font-size: 13.5px; }
+  .links a:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Weather */
+  .w-now { display: flex; align-items: center; gap: 14px; }
+  .w-emoji { font-size: 44px; }
+  .w-temp { font-size: 34px; font-weight: 600; }
+  .w-meta { color: var(--muted); font-size: 13px; }
+  .w-days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .w-day { text-align: center; padding: 8px 4px; border-radius: 10px; background: var(--bg); font-size: 13px; }
+  .w-day .e { font-size: 22px; }
+  .w-city { display: flex; gap: 6px; margin-top: 12px; }
+
+  input.text, textarea {
+    width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px;
+    background: var(--bg); color: var(--text); font: inherit; outline: none;
+  }
+  input.text:focus, textarea:focus { border-color: var(--accent); }
+  button {
+    font: inherit; font-size: 13.5px; padding: 8px 12px; border-radius: 10px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--card); color: var(--text); white-space: nowrap;
+  }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.primary:hover { opacity: .9; color: #fff; }
+  button.ghost { border: none; background: none; padding: 2px 6px; color: var(--muted); font-size: 12px; text-transform: none; letter-spacing: 0; }
+  button.ico { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 6px 12px; border-radius: 8px; box-shadow: var(--shadow); }
+  button.ico:hover { background: var(--accent-soft); }
+
+  /* Todo */
+  .todo-add { display: flex; gap: 6px; margin-bottom: 10px; }
+  ul.todos { list-style: none; margin: 0; padding: 0; max-height: 300px; overflow-y: auto; }
+  ul.todos li { display: flex; align-items: center; gap: 10px; padding: 7px 4px; border-bottom: 1px solid var(--border); }
+  ul.todos li:last-child { border-bottom: none; }
+  ul.todos li span { flex: 1; word-break: break-word; }
+  ul.todos li.done span { text-decoration: line-through; color: var(--muted); }
+  ul.todos li .del { visibility: hidden; }
+  ul.todos li:hover .del { visibility: visible; }
+  input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
+  .empty { color: var(--muted); font-size: 13.5px; padding: 8px 4px; }
+
+  textarea { min-height: 300px; resize: vertical; line-height: 1.6; }
+  .saved { font-size: 12px; color: var(--muted); text-transform: none; letter-spacing: 0; font-weight: 400; }
+  footer { margin-top: 24px; display: flex; justify-content: center; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; flex-wrap: wrap; }
+  footer .foot-note { font-weight: 300; margin-right: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 id="greeting">Xin chào</h1>
+      <div class="sub" id="date"></div>
+    </div>
+    <div class="clock" id="clock">--:--</div>
+  </header>
+
+  <form class="search" action="https://www.google.com/search" method="get">
+    <input name="q" placeholder="Tìm trên Google…" autocomplete="off" autofocus="">
+  </form>
+
+  <div class="grid">
+    <div class="span-12 grid" id="apps" style="gap:16px"></div>
+
+    <div class="card span-12">
+      <h2>Liên kết nhanh</h2>
+      <div class="links" id="links"></div>
+    </div>
+
+    <div class="card span-4">
+      <h2>Thời tiết</h2>
+      <div id="weather"><div class="empty">Đang tải thời tiết…</div></div>
+      <div class="w-city" id="w-city">
+        <input class="text" id="w-input" placeholder="Tên thành phố…">
+        <button id="w-search">Tìm</button>
+        <button id="w-geo" title="Dùng vị trí hiện tại">📍</button>
+      </div>
+    </div>
+
+    <div class="card span-4">
+      <h2>Việc cần làm <button class="ghost" id="todo-clear">Xóa việc đã xong</button></h2>
+      <form class="todo-add" id="todo-form">
+        <input class="text" id="todo-input" placeholder="Thêm việc mới…" autocomplete="off">
+        <button class="primary" type="submit">Thêm</button>
+      </form>
+      <ul class="todos" id="todos"></ul>
+    </div>
+
+    <div class="card span-4">
+      <h2>Ghi chú nhanh <span class="saved" id="note-status"></span></h2>
+      <textarea id="note" placeholder="Viết gì đó…"></textarea>
+    </div>
+  </div>
+
+  <footer>
+    <span class="foot-note">Dữ liệu chỉ được lưu trong trình duyệt này.</span>
+    <button class="ico" id="export" title="Tải bản sao lưu về máy">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline>
+      </svg>Sao lưu
+    </button>
+    <button class="ico" id="import" title="Khôi phục từ file sao lưu">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+      </svg>Khôi phục
+    </button>
+    <input type="file" id="import-file" accept="application/json" hidden="">
+  </footer>
+</div>
+
+<script>
+/* ============ CẤU HÌNH — sửa ở đây ============ */
+const CONFIG = {
+  name: "Giang",
+  apps: [
+    { name: "Giang's Vault", desc: "Danh sách phim, truyện, game", icon: "library", url: "https://media-vault-pjhl.onrender.com" },
+    { name: "BodyFit", desc: "Số đo & size quần áo", icon: "shirt", url: "https://bodyfit-nh81.onrender.com" },
+  ],
+  links: [
+    { name: "GitHub", url: "https://github.com/ButGiang" },
+    { name: "Render", url: "https://dashboard.render.com" },
+    { name: "Neon", url: "https://console.neon.tech" },
+    { name: "Gmail", url: "https://mail.google.com" },
+    { name: "YouTube", url: "https://www.youtube.com" },
+  ],
+  defaultCity: { name: "Quảng Ngãi", lat: 15.1214, lon: 108.8044 },
+  keepAliveMinutes: 10,     // ping lại app mỗi X phút khi tab đang mở
+  wakeTimeoutSeconds: 90,
+};
+/* ============================================== */
+
+const $ = (id) => document.getElementById(id);
+const store = {
+  get: (k, d) => { try { const v = localStorage.getItem("hp." + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set: (k, v) => localStorage.setItem("hp." + k, JSON.stringify(v)),
+};
+
+/* ---------- Đồng hồ & lời chào ---------- */
+function tick() {
+  const now = new Date();
+  const h = now.getHours();
+  const part = h < 11 ? "buổi sáng" : h < 13 ? "buổi trưa" : h < 18 ? "buổi chiều" : "buổi tối";
+  $("greeting").textContent = `Chào ${part}, ${CONFIG.name}`;
+  $("clock").textContent = now.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+  const d = now.toLocaleDateString("vi-VN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  $("date").textContent = d.charAt(0).toUpperCase() + d.slice(1);
+}
+tick(); setInterval(tick, 1000);
+
+/* ---------- App cards + đánh thức ---------- */
+const ICONS = {
+  library: '<path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/>',
+  shirt: '<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>',
+};
+const svgIcon = (k) => `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k] || ""}</svg>`;
+
+const appEls = CONFIG.apps.map((app) => {
+  const a = document.createElement("a");
+  a.className = "card app span-6"; a.href = app.url;
+  a.innerHTML = `<div class="icon"></div><div><div class="name"></div><div class="desc"></div>
+    <div class="status"><span class="dot"></span><span class="st">Chưa kiểm tra</span></div></div>`;
+  a.querySelector(".icon").innerHTML = ICONS[app.icon] ? svgIcon(app.icon) : app.icon;
+  a.querySelector(".name").textContent = app.name;
+  a.querySelector(".desc").textContent = app.desc;
+  $("apps").appendChild(a);
+  return { app, dot: a.querySelector(".dot"), st: a.querySelector(".st") };
+});
+
+async function wake(el) {
+  const t0 = performance.now();
+  el.dot.className = "dot waking";
+  const timer = setInterval(() => {
+    el.st.textContent = `Đang đánh thức… ${Math.round((performance.now() - t0) / 1000)}s`;
+  }, 1000);
+  el.st.textContent = "Đang kiểm tra…";
+  const ctrl = new AbortController();
+  const to = setTimeout(() => ctrl.abort(), CONFIG.wakeTimeoutSeconds * 1000);
+  try {
+    // no-cors: không đọc được nội dung, nhưng request hoàn tất = server đã phản hồi
+    await fetch(el.app.url, { mode: "no-cors", cache: "no-store", signal: ctrl.signal });
+    const s = Math.round((performance.now() - t0) / 1000);
+    el.dot.className = "dot up";
+    el.st.textContent = s <= 3 ? "Đang chạy" : `Sẵn sàng (đã đánh thức sau ${s}s)`;
+  } catch (e) {
+    el.dot.className = "dot down";
+    el.st.textContent = e.name === "AbortError" ? "Quá lâu không phản hồi" : "Không kết nối được";
+  } finally { clearInterval(timer); clearTimeout(to); }
+}
+const wakeAll = () => appEls.forEach(wake);
+wakeAll();
+setInterval(() => { if (document.visibilityState === "visible") wakeAll(); }, CONFIG.keepAliveMinutes * 60000);
+
+/* ---------- Liên kết nhanh ---------- */
+CONFIG.links.forEach((l) => {
+  const a = document.createElement("a");
+  a.href = l.url; a.textContent = l.name; $("links").appendChild(a);
+});
+
+/* ---------- Thời tiết (Open-Meteo, không cần API key) ---------- */
+const WMO = {
+  0: ["☀️", "Trời quang"], 1: ["🌤️", "Ít mây"], 2: ["⛅", "Có mây"], 3: ["☁️", "Nhiều mây"],
+  45: ["🌫️", "Sương mù"], 48: ["🌫️", "Sương mù"],
+  51: ["🌦️", "Mưa phùn nhẹ"], 53: ["🌦️", "Mưa phùn"], 55: ["🌦️", "Mưa phùn dày"],
+  56: ["🌧️", "Mưa phùn lạnh"], 57: ["🌧️", "Mưa phùn lạnh"],
+  61: ["🌧️", "Mưa nhỏ"], 63: ["🌧️", "Mưa vừa"], 65: ["🌧️", "Mưa to"],
+  66: ["🌧️", "Mưa lạnh"], 67: ["🌧️", "Mưa lạnh"],
+  71: ["🌨️", "Tuyết nhẹ"], 73: ["🌨️", "Tuyết"], 75: ["❄️", "Tuyết dày"], 77: ["🌨️", "Tuyết hạt"],
+  80: ["🌦️", "Mưa rào nhẹ"], 81: ["🌧️", "Mưa rào"], 82: ["⛈️", "Mưa rào rất to"],
+  85: ["🌨️", "Mưa tuyết"], 86: ["🌨️", "Mưa tuyết"],
+  95: ["⛈️", "Dông"], 96: ["⛈️", "Dông, mưa đá"], 99: ["⛈️", "Dông, mưa đá"],
+};
+const wmo = (c) => WMO[c] || ["🌡️", "—"];
+
+async function loadWeather() {
+  const city = store.get("city", CONFIG.defaultCity);
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}`
+    + `&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m`
+    + `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max`
+    + `&timezone=auto&forecast_days=4`;
+  try {
+    const r = await fetch(url); if (!r.ok) throw new Error(r.status);
+    const d = await r.json(); const c = d.current; const [e, label] = wmo(c.weather_code);
+    const days = d.daily.time.slice(1, 4).map((t, i) => {
+      const k = i + 1; const [de] = wmo(d.daily.weather_code[k]);
+      const wd = new Date(t).toLocaleDateString("vi-VN", { weekday: "short" });
+      return `<div class="w-day"><div>${wd}</div><div class="e">${de}</div>
+        <div>${Math.round(d.daily.temperature_2m_max[k])}° / ${Math.round(d.daily.temperature_2m_min[k])}°</div>
+        <div class="w-meta">💧${d.daily.precipitation_probability_max[k] ?? 0}%</div></div>`;
+    }).join("");
+    $("weather").innerHTML = `
+      <div class="w-now"><div class="w-emoji">${e}</div><div>
+        <div class="w-temp">${Math.round(c.temperature_2m)}°C</div>
+        <div>${label} · <span class="w-meta" id="w-name"></span></div></div></div>
+      <div class="w-meta" style="margin-top:6px">Cảm giác ${Math.round(c.apparent_temperature)}° · Độ ẩm ${c.relative_humidity_2m}% · Gió ${Math.round(c.wind_speed_10m)} km/h</div>
+      <div class="w-days">${days}</div>`;
+    $("w-name").textContent = city.name;
+  } catch {
+    $("weather").innerHTML = `<div class="empty">Không tải được thời tiết.</div>`;
+  }
+}
+function setCity(c) { store.set("city", c); $("w-input").value = ""; loadWeather(); }
+$("w-search").onclick = async () => {
+  const q = $("w-input").value.trim(); if (!q) return;
+  try {
+    const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=vi`);
+    const d = await r.json(); const p = d.results && d.results[0];
+    if (!p) return alert("Không tìm thấy địa điểm này.");
+    setCity({ name: p.name, lat: p.latitude, lon: p.longitude });
+  } catch { alert("Lỗi khi tìm địa điểm."); }
+};
+$("w-input").addEventListener("keydown", (e) => { if (e.key === "Enter") $("w-search").click(); });
+$("w-geo").onclick = () => navigator.geolocation.getCurrentPosition(
+  (p) => setCity({ name: "Vị trí hiện tại", lat: +p.coords.latitude.toFixed(4), lon: +p.coords.longitude.toFixed(4) }),
+  () => alert("Không lấy được vị trí. Hãy cho phép trình duyệt truy cập vị trí.")
+);
+loadWeather(); setInterval(loadWeather, 30 * 60000);
+
+/* ---------- Việc cần làm ---------- */
+let todos = store.get("todos", []);
+function renderTodos() {
+  const ul = $("todos"); ul.innerHTML = "";
+  if (!todos.length) { ul.innerHTML = `<li class="empty" style="border:none">Chưa có việc nào</li>`; return; }
+  [...todos].sort((a, b) => a.done - b.done).forEach((t) => {
+    const li = document.createElement("li"); if (t.done) li.className = "done";
+    const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = t.done;
+    cb.onchange = () => { t.done = cb.checked; saveTodos(); };
+    const sp = document.createElement("span"); sp.textContent = t.text;
+    const del = document.createElement("button"); del.className = "ghost del"; del.textContent = "✕"; del.title = "Xóa";
+    del.onclick = () => { todos = todos.filter((x) => x.id !== t.id); saveTodos(); };
+    li.append(cb, sp, del); ul.appendChild(li);
+  });
+}
+function saveTodos() { store.set("todos", todos); renderTodos(); }
+$("todo-form").onsubmit = (e) => {
+  e.preventDefault(); const v = $("todo-input").value.trim(); if (!v) return;
+  todos.push({ id: Date.now(), text: v, done: false }); $("todo-input").value = ""; saveTodos();
+};
+$("todo-clear").onclick = () => { todos = todos.filter((t) => !t.done); saveTodos(); };
+renderTodos();
+
+/* ---------- Ghi chú ---------- */
+$("note").value = store.get("note", "");
+let noteTimer;
+$("note").addEventListener("input", () => {
+  $("note-status").textContent = "Đang lưu…"; clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => { store.set("note", $("note").value); $("note-status").textContent = "✓ Đã lưu"; }, 400);
+});
+
+/* ---------- Sao lưu / khôi phục ---------- */
+$("export").onclick = () => {
+  const data = {}; Object.keys(localStorage).filter((k) => k.startsWith("hp.")).forEach((k) => data[k] = localStorage.getItem(k));
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = `homepage-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+};
+$("import").onclick = () => $("import-file").click();
+$("import-file").onchange = async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    if (!confirm("Ghi đè dữ liệu hiện tại bằng bản sao lưu này?")) return;
+    Object.entries(data).forEach(([k, v]) => { if (k.startsWith("hp.")) localStorage.setItem(k, v); });
+    location.reload();
+  } catch { alert("File sao lưu không hợp lệ."); }
+};
+</script>
+
+
+</body></html>

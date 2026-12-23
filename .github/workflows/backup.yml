@@ -1,0 +1,64 @@
+name: Sao lưu database Neon
+
+on:
+  schedule:
+    - cron: "0 19 * * 6"   # 02:00 sáng Chủ nhật giờ Việt Nam (19:00 UTC thứ Bảy)
+  workflow_dispatch:        # cho phép bấm chạy tay để thử
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false      # 1 database lỗi thì database kia vẫn được sao lưu
+      matrix:
+        include:
+          - name: media-vault
+            db_secret_name: VAULT_DATABASE_URL
+          - name: bodyfit
+            db_secret_name: BODYFIT_DATABASE_URL
+
+    steps:
+      - name: Cài pg_dump 17
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -qq postgresql-client-17
+
+      - name: Sao lưu ${{ matrix.name }}
+        env:
+          DATABASE_URL: ${{ secrets[matrix.db_secret_name] }}
+        run: |
+          set -euo pipefail
+          if [ -z "${DATABASE_URL}" ]; then
+            echo "::error::Chưa có secret ${{ matrix.db_secret_name }}"
+            exit 1
+          fi
+          FILE="${{ matrix.name }}-$(date -u +%Y-%m-%d).dump"
+          /usr/lib/postgresql/17/bin/pg_dump "$DATABASE_URL" -Fc --no-owner --no-acl -f "$FILE"
+          echo "FILE=$FILE" >> "$GITHUB_ENV"
+          echo "Kích thước: $(du -h "$FILE" | cut -f1)"
+          echo "Số bảng có dữ liệu: $(/usr/lib/postgresql/17/bin/pg_restore --list "$FILE" | grep -c 'TABLE DATA' || true)"
+
+      # Repo public: ai đăng nhập GitHub cũng tải được artifact, nên BẮT BUỘC mã hóa
+      - name: Mã hóa file sao lưu
+        env:
+          PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          if [ -z "${PASSPHRASE}" ]; then
+            echo "::error::Chưa có secret BACKUP_PASSPHRASE"
+            exit 1
+          fi
+          printf '%s' "$PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback \
+            --passphrase-fd 0 --symmetric --cipher-algo AES256 -o "$FILE.gpg" "$FILE"
+          rm -f "$FILE"
+          echo "FILE=$FILE.gpg" >> "$GITHUB_ENV"
+
+      - name: Lưu file sao lưu (đã mã hóa)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.FILE }}
+          path: ${{ env.FILE }}
+          retention-days: 90
+          compression-level: 0

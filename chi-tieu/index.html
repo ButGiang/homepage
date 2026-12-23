@@ -687,7 +687,6 @@
           </div>
         </div>
         <div class="progress" id="progress"><div class="bar-fill" id="bar"></div></div>
-        <div class="hint" id="hint"></div>
       </div>
 
       <div class="card span-5" id="add-card">
@@ -724,7 +723,6 @@
         </h2>
         <div class="chart" id="chart"></div>
         <div class="legend" id="legend"></div>
-        <div class="hint" id="chart-hint"></div>
       </div>
 
       <div class="card span-12">
@@ -899,17 +897,6 @@ function renderSummary() {
   $("bar").style.width = Math.min(100, pct) + "%";
   $("bar").className = "bar-fill" + (pct >= 100 ? " bad" : pct >= 80 ? " warn" : "");
 
-  const n = new Date();
-  const dim = new Date(state.y, state.m + 1, 0).getDate();
-  const isCur = state.y === n.getFullYear() && state.m === n.getMonth();
-  let hint;
-  if (!b) hint = "Đặt ngân sách tháng để theo dõi số tiền còn lại.";
-  else if (isCur) {
-    const daysLeft = dim - n.getDate() + 1;
-    hint = left > 0 ? `Còn ${daysLeft} ngày, mỗi ngày chi được khoảng ${fmtRound(left / daysLeft)}.` : "Đã vượt ngân sách tháng này.";
-  } else hint = `Đã dùng ${Math.round(pct)}% ngân sách.`;
-  if (spent) hint += ` Trung bình ${fmtRound(spent / (isCur ? n.getDate() : dim))}/ngày.`;
-  $("hint").textContent = hint;
 }
 
 $("b-edit").onclick = () => {
@@ -1031,17 +1018,6 @@ function renderChart() {
     sp.firstChild.style.background = catOf(id).color; sp.lastChild.textContent = catOf(id).name; lg.appendChild(sp);
   });
 
-  const data = cols.filter((c) => c.total > 0);
-  let hint = "Chưa có khoản chi nào trong khoảng này.";
-  if (data.length) {
-    const avg = data.reduce((s, c) => s + c.total, 0) / data.length;
-    const top = data.reduce((a, b) => (b.total > a.total ? b : a));
-    const over = data.filter((c) => c.budget && c.total > c.budget).length;
-    hint = `Trung bình ${fmtRound(avg)}/tháng · Cao nhất tháng ${(top.i % 12) + 1}/${Math.floor(top.i / 12)}: ${fmt(top.total)}`
-      + (over ? ` · Vượt ngân sách ${over} tháng` : "");
-  }
-  if (cols.some((c) => c.budget)) hint += ". Nét đứt là ngân sách.";
-  $("chart-hint").textContent = hint + " Bấm vào cột để xem tháng đó.";
 }
 document.querySelectorAll("#range button").forEach((b) => (b.onclick = () => {
   const r = Number(b.dataset.r); if (r === state.range) return;

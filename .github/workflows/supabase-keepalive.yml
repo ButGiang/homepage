@@ -1,0 +1,24 @@
+name: Giữ Supabase không bị tạm dừng
+
+# Supabase tạm dừng project miễn phí nếu database ít hoạt động trong 7 ngày.
+# Workflow này chạy 1 truy vấn nhẹ mỗi 3 ngày để project luôn hoạt động.
+
+on:
+  schedule:
+    - cron: "0 1 */3 * *"   # 08:00 sáng giờ Việt Nam, mỗi 3 ngày
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Truy vấn nhẹ vào database
+        env:
+          DATABASE_URL: ${{ secrets.SUPABASE_DATABASE_URL }}
+        run: |
+          set -euo pipefail
+          if [ -z "${DATABASE_URL}" ]; then
+            echo "::error::Chưa có secret SUPABASE_DATABASE_URL"
+            exit 1
+          fi
+          echo "Số khoản chi: $(psql "$DATABASE_URL" -tAc 'select count(*) from public.expenses')"

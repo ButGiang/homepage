@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+<meta charset="UTF-8"><style id="qw-theme">:root {
+  --color-bg: #F9F9FB !important;
+  --color-text: #000000 !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: clamp(888px, 50vw, 1200px) !important;
+  --color-navbar-bg: #f9f9fb !important;
+  --color-navbar-fg: #000000 !important;
+  --color-navbar-divider: color-mix(in srgb, #000000 12%, transparent) !important;
+  --color-leftnav-bg: #F5F5F5 !important;
+  --color-bg-chat-view: #f9f9fb !important;
+  --color-bg-secondary: #FFFFFF !important;
+  --color-bg-tertiary: #f9fafb !important;
+  --color-bg-hover: #f3f4f6 !important;
+  --color-surface: #f9fafb !important;
+  --color-surface-hover: #f3f4f6 !important;
+  --color-surface-active: #e5e7eb !important;
+  --color-border: color-mix(in srgb, #000000 12%, transparent) !important;
+  --color-border-light: #0000000f !important;
+  --color-border-strong: #d1d5db !important;
+  --background-toggle-off-default: #fff0 !important;
+  --color-primary: #4200DB !important;
+  --color-primary-dark: color-mix(in srgb, #4200DB, black 20%) !important;
+  --color-primary-light: color-mix(in srgb, #4200DB, white 40%) !important;
+  --color-primary-bg: color-mix(in srgb, #4200DB 15%, transparent) !important;
+  --color-primary-hover-border: color-mix(in srgb, #4200DB, black 20%) !important;
+  --color-nav-icon-active: #4200DB !important;
+  --color-nav-hover-border: #4200db !important;
+  --color-primary-alpha-3: color-mix(in srgb, #4200DB 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #4200DB 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #4200DB 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #4200DB 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #4200DB 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #4200DB 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #4200DB 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #4200DB 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #4200DB 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #4200DB 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #4200DB 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #4200DB 12%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #4200DB 30%, transparent) !important;
+  --color-focus-ring: #4200DB !important;
+  --color-sidebar-hover: color-mix(in srgb, #4200DB 12%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #4200DB 12%, #F9F9FB) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #4200DB !important;
+  --color-accent-foreground: #FFFFFF !important;
+  --color-accent-dark: color-mix(in srgb, #4200DB, black 20%) !important;
+  --color-accent-light: color-mix(in srgb, #4200DB 15%, transparent) !important;
+  --color-accent-inverse: #fff !important;
+  --color-link: #4200DB !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: color-mix(in srgb, #4200DB 15%, transparent) !important;
+  --color-primary-bg-solid: #e8e6ff !important;
+  --color-user-bubble: #f3f3f7 !important;
+  --color-user-bubble-text: #131920 !important;
+  --color-text-secondary: #000000 !important;
+  --color-text-tertiary: #656871 !important;
+  --color-text-muted: color-mix(in srgb, #000000 60%, #F9F9FB) !important;
+  --color-text-on-primary: #FFFFFF !important;
+  --color-success: #27700E !important;
+  --color-success-dark: #00471e !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #e6f5eb !important;
+  --color-success-border: #b3d9bf !important;
+  --color-success-foreground: #00802f !important;
+  --color-success-dark-foreground: #00471e !important;
+  --color-success-text: #00471e !important;
+  --color-error: #C82745 !important;
+  --color-error-dark: #700000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #ffe0e0 !important;
+  --color-error-bg: #fceaea !important;
+  --color-error-border: #f2cccc !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #db0000 !important;
+  --color-error-dark-foreground: #700000 !important;
+  --color-error-inverse: #fff !important;
+  --color-error-text: #700000 !important;
+  --color-warning: #FF9800 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #fef7e6 !important;
+  --color-warning-border: #f9dfa3 !important;
+  --color-warning-foreground: #f2b100 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #2196F3 !important;
+  --color-info-dark: #002a66 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #ebf3fc !important;
+  --color-info-border: #b3d1f0 !important;
+  --color-info-foreground: #006ce0 !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #fff !important;
+  --color-overlay: #00000080 !important;
+  --color-shadow: #00000014 !important;
+  --color-hover: color-mix(in srgb, #000000 8%, transparent) !important;
+  --color-tooltip-bg: #000000d9 !important;
+  --color-tooltip-text: #fff !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #db0000 !important;
+  --color-voice-red-dark: #700000 !important;
+  --color-voice-amber: #f2b100 !important;
+  --color-voice-purple-glow: #4200db66 !important;
+  --color-voice-red-glow: #db000066 !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px #0000000d !important;
+  --shadow-md: 0 4px 12px #00000014 !important;
+  --shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --color-success-bg-solid: #d9ffd6 !important;
+  --color-error-bg-solid: #ffe0e0 !important;
+  --color-error-border-solid: #ffe0e0 !important;
+  --color-warning-bg-solid: #fffbbd !important;
+  --color-warning-text: #573a00 !important;
+  --color-info-bg-solid: #d1f1ff !important;
+  --color-info-bg-solid-alt: #d1f1ff !important;
+  --color-info-text: #002a66 !important;
+  --color-info-text-alt: #002a66 !important;
+  --color-emerald: #10b981 !important;
+  --color-teal: #4ecdc4 !important;
+  --color-code-bg: #f3f3f7 !important;
+  --color-code-header-bg: #f1f3f5 !important;
+  --color-code-text: #24292e !important;
+  --color-code-border: #e1e4e8 !important;
+  --color-code-muted: #6a737d !important;
+  --color-inline-code-bg: #f3f3f7 !important;
+  --color-inline-code-text: #24292e !important;
+  --color-inline-code-border: #e1e4e8 !important;
+  --color-scrollbar-thumb: #d1d5db !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #4338ca !important;
+  --qs-data-cat-02: #d97706 !important;
+  --qs-data-cat-03: #0891b2 !important;
+  --qs-data-cat-04: #8b5cf6 !important;
+  --qs-data-cat-05: #15803d !important;
+  --qs-data-cat-06: #0c4a6e !important;
+  --qs-data-cat-07: #d946ef !important;
+  --qs-data-cat-08: #65a30d !important;
+  --qs-data-cat-09: #1d4ed8 !important;
+  --qs-data-cat-10: #831843 !important;
+  --qs-data-cat-11: #c2410c !important;
+  --qs-data-cat-12: #115e59 !important;
+  --qs-data-cat-other: #737373 !important;
+  --qs-content: #fff !important;
+  --qs-main: #f9f9fb !important;
+  --qs-primary-foreground: #131920 !important;
+  --qs-secondary-foreground: #656871 !important;
+  --qs-tertiary-foreground: color-mix(in srgb, #000000 60%, #F9F9FB) !important;
+  --qs-placeholder-foreground: #656871 !important;
+  --qs-divider: #dedee3 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #b4b4bb !important;
+  --qs-neutral-gray-50: #f9fafb !important;
+  --qs-tertiary-background: #f9fafb !important;
+  --qs-action-hover: #f3f3f7 !important;
+  --qs-primary-default: #4200db !important;
+  --qs-primary-dark: #35009e !important;
+  --qs-primary-medium: #8575ff !important;
+  --qs-primary-light: #e8e6ff !important;
+  --qs-primary-inverse: #fff !important;
+  --qs-success-default: #00802f !important;
+  --qs-success-dark: #00471e !important;
+  --qs-success-light: #d9ffd6 !important;
+  --qs-error-default: #db0000 !important;
+  --qs-error-dark: #700000 !important;
+  --qs-warning-default: #f2b100 !important;
+  --qs-warning-dark: #573a00 !important;
+  --qs-warning-light: #fffbbd !important;
+  --qs-info-default: #006ce0 !important;
+  --qs-info-dark: #002a66 !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #e8e6ff !important;
+  --qs-action-active-hover: #b2a8ff !important;
+  --qs-action-disabled: #f3f3f7 !important;
+  --qs-active-border: #4200db !important;
+  --qs-application-navbar: #4200db !important;
+  --qs-application-navbar-dark: #35009e !important;
+  --qs-application-navbar-foreground: #fff !important;
+  --qs-application-navbar-light: #e8e6ff !important;
+  --qs-automation-dark: #660052 !important;
+  --qs-automation-default: #d600ba !important;
+  --qs-automation-light: #ffe0fb !important;
+  --qs-automation-medium: #b3008f !important;
+  --qs-automation-soft: #ff94f1 !important;
+  --qs-avatar-blue-bg: #d1f1ff !important;
+  --qs-avatar-blue-fg: #002a66 !important;
+  --qs-avatar-fuchsia-bg: #fce6ff !important;
+  --qs-avatar-fuchsia-fg: #590066 !important;
+  --qs-avatar-green-bg: #d9ffd6 !important;
+  --qs-avatar-green-fg: #00471e !important;
+  --qs-avatar-neutral-bg: #dedee3 !important;
+  --qs-avatar-neutral-fg: #131920 !important;
+  --qs-avatar-orange-bg: #ffe0d6 !important;
+  --qs-avatar-orange-fg: #661800 !important;
+  --qs-avatar-pink-bg: #ffe0fb !important;
+  --qs-avatar-pink-fg: #660052 !important;
+  --qs-avatar-primary-bg: #e8e6ff !important;
+  --qs-avatar-primary-fg: #35009e !important;
+  --qs-avatar-red-bg: #ffe0e0 !important;
+  --qs-avatar-red-fg: #700000 !important;
+  --qs-avatar-violet-bg: #f2e5ff !important;
+  --qs-avatar-violet-fg: #45008a !important;
+  --qs-avatar-yellow-bg: #fffbbd !important;
+  --qs-avatar-yellow-fg: #573a00 !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #fff !important;
+  --qs-brand-foreground: #131920 !important;
+  --qs-brand-navbar: #131920 !important;
+  --qs-brand-navbar-dark: #000 !important;
+  --qs-brand-navbar-foreground: #fff !important;
+  --qs-brand-navbar-light: #dedee3 !important;
+  --qs-coachmark: #006ce0 !important;
+  --qs-connection-dark: #661800 !important;
+  --qs-connection-default: #db3300 !important;
+  --qs-connection-light: #ffe0d6 !important;
+  --qs-connection-soft: #ff997a !important;
+  --qs-content-inverse: #333843 !important;
+  --qs-content-inverse-active: #131920 !important;
+  --qs-contrast-foreground: #131920 !important;
+  --qs-control-selected-bg: #4200db !important;
+  --qs-control-selected-hover-bg: #35009e !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #4338ca !important;
+  --qs-data-categorical-02: #d97706 !important;
+  --qs-data-categorical-03: #0891b2 !important;
+  --qs-data-categorical-04: #8b5cf6 !important;
+  --qs-data-categorical-05: #15803d !important;
+  --qs-data-categorical-06: #0c4a6e !important;
+  --qs-data-categorical-07: #d946ef !important;
+  --qs-data-categorical-08: #65a30d !important;
+  --qs-data-categorical-09: #1d4ed8 !important;
+  --qs-data-categorical-10: #831843 !important;
+  --qs-data-categorical-11: #c2410c !important;
+  --qs-data-categorical-12: #115e59 !important;
+  --qs-data-categorical-other: #737373 !important;
+  --qs-data-divergent-negative: #ea580c !important;
+  --qs-data-divergent-positive: #4f46e5 !important;
+  --qs-data-divergent-red-green-negative: #dc2626 !important;
+  --qs-data-divergent-red-green-positive: #16a34a !important;
+  --qs-data-missing: #d4d4d4 !important;
+  --qs-data-sentiment-neutral: #737373 !important;
+  --qs-data-sentiment-warning: #9e6900 !important;
+  --qs-data-sequential-duochromatic-high: #1e1b4b !important;
+  --qs-data-sequential-duochromatic-low: #8b5cf6 !important;
+  --qs-data-sequential-monochromatic-high: #4f46e5 !important;
+  --qs-default-badge: #b4b4bb !important;
+  --qs-default-badge-dot: #656871 !important;
+  --qs-dimension: #4200db !important;
+  --qs-dimension-experimental: #4200db !important;
+  --qs-dimension-experimental-foreground: #4200db !important;
+  --qs-dimension-foreground: #fff !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #dedee3 !important;
+  --qs-disabled-foreground: #b4b4bb !important;
+  --qs-divider-light: #f3f3f7 !important;
+  --qs-error-active-border: #db0000 !important;
+  --qs-error-border: #ffe0e0 !important;
+  --qs-error-foreground: #db0000 !important;
+  --qs-error-inverse: #fff !important;
+  --qs-error-light: #ffe0e0 !important;
+  --qs-error-medium: #900 !important;
+  --qs-error-soft: #ff9e9e !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #ffe0fb !important;
+  --qs-gradient-automation-medium-stop: #b3008f !important;
+  --qs-gradient-automation-stop: #d600ba !important;
+  --qs-gradient-connection-light-stop: #ffe0d6 !important;
+  --qs-gradient-connection-stop: #db3300 !important;
+  --qs-gradient-insight-light-stop: #fce6ff !important;
+  --qs-gradient-insight-stop: #a000b8 !important;
+  --qs-gradient-visualization-light-stop: #f2e5ff !important;
+  --qs-gradient-visualization-stop: #7300e5 !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #fff, transparent 60%) !important;
+  --qs-hover-border: #333843 !important;
+  --qs-info-inverse: #fff !important;
+  --qs-info-light: #d1f1ff !important;
+  --qs-info-medium: #003b8f !important;
+  --qs-info-soft: #75cfff !important;
+  --qs-insight-dark: #590066 !important;
+  --qs-insight-default: #a000b8 !important;
+  --qs-insight-light: #fce6ff !important;
+  --qs-insight-soft: #f299ff !important;
+  --qs-main-foreground: #131920 !important;
+  --qs-main-secondary-foreground: #656871 !important;
+  --qs-measure: #00802f !important;
+  --qs-measure-experimental: #f2b100 !important;
+  --qs-measure-experimental-foreground: #f2b100 !important;
+  --qs-measure-foreground: #fff !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #000 !important;
+  --qs-neutral-dark: #333843 !important;
+  --qs-neutral-deep: #656871 !important;
+  --qs-neutral-default: #dedee3 !important;
+  --qs-neutral-light: #f3f3f7 !important;
+  --qs-neutral-lightest: #f9f9fb !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #131920 !important;
+  --qs-neutral-white: #fff !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: transparent !important;
+  --qs-primary-inverse-foreground: #fff !important;
+  --qs-primary-soft: #b2a8ff !important;
+  --qs-progress-active: #4200db !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #dedee3 !important;
+  --qs-secondary-dark: #b4b4bb !important;
+  --qs-secondary-light: #f3f3f7 !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #fff !important;
+  --qs-success-medium: #005c26 !important;
+  --qs-success-soft: #aeffa8 !important;
+  --qs-tag-default: #dedee3 !important;
+  --qs-tag-soft-border: #b4b4bb !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #45008a !important;
+  --qs-visualization-default: #7300e5 !important;
+  --qs-visualization-light: #f2e5ff !important;
+  --qs-visualization-soft: #d4a8ff !important;
+  --qs-warning-experimental: #f2b100 !important;
+  --qs-warning-experimental-light: #fffbbd !important;
+  --qs-warning-experimental-light-foreground: #fffbbd !important;
+  --qs-warning-inverse: #573a00 !important;
+  --qs-warning-medium: #8a5a00 !important;
+  --qs-warning-soft: #ffed4d !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ngày quan trọng</title>
+<link rel="icon" type="image/png" href="../icons/ngay-quan-trong-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/ngay-quan-trong-180.png">
+<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ngày quan trọng">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root {
+    --bg: #f4f5f7; --card: #ffffff; --text: #1d2129; --muted: #6b7280;
+    --border: #e5e7eb; --accent: #4f46e5; --accent-soft: #eef2ff;
+    --ok: #16a34a; --warn: #d97706; --bad: #dc2626; --radius: 14px;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.04);
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --card: #181b22; --text: #e6e8ec; --muted: #9aa1ad;
+      --border: #2a2f3a; --accent: #818cf8; --accent-soft: #23264a; --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    font-size: 15px; line-height: 1.5;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 64px; }
+
+  /* Header */
+  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .back { color: var(--muted); text-decoration: none; font-size: 13px; }
+  .back:hover { color: var(--accent); }
+  h1 { margin: 2px 0 0; font-size: 26px; font-weight: 650; }
+  .top-right { display: flex; gap: 8px; align-items: center; }
+  .month { display: flex; align-items: center; gap: 4px; }
+  .month .nav { width: 34px; padding: 5px 0; font-size: 18px; line-height: 1.2; }
+  .m-label { font-size: 15px !important; font-weight: 600; color: var(--text) !important; min-width: 118px; }
+
+  /* Layout */
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(12, 1fr); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); min-width: 0; }
+  .span-12 { grid-column: span 12; } .span-5 { grid-column: span 5; } .span-7 { grid-column: span 7; }
+  @media (max-width: 760px) { .span-5, .span-7 { grid-column: span 12; } }
+  .card h2 { margin: 0 0 12px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+  /* Controls */
+  button {
+    font: inherit; font-size: 13.5px; padding: 8px 12px; border-radius: 10px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--card); color: var(--text); white-space: nowrap;
+  }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  button:disabled { opacity: .6; cursor: wait; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.primary:hover { opacity: .9; color: #fff; }
+  button.ghost { border: none; background: none; padding: 2px 6px; color: var(--muted); font-size: 12px; text-transform: none; letter-spacing: 0; font-weight: 500; }
+  button.ghost:hover { color: var(--accent); }
+  button.danger { color: var(--bad); }
+  button.danger:hover { border-color: var(--bad); color: var(--bad); }
+  input.text {
+    width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px;
+    background: var(--bg); color: var(--text); font: inherit; outline: none;
+  }
+  input.text:focus { border-color: var(--accent); }
+  input.big { font-size: 20px; font-weight: 600; padding: 11px 14px; }
+
+  /* Summary */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 560px) { .stats { grid-template-columns: 1fr 1fr; } .stats .stat:first-child { grid-column: span 2; } }
+  .lbl { font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+  .val { font-size: 24px; font-weight: 650; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .val.neg { color: var(--bad); }
+  .b-form { display: flex; gap: 6px; margin-top: 4px; }
+  .progress { height: 8px; background: var(--bg); border-radius: 999px; overflow: hidden; margin-top: 16px; }
+  .bar-fill { height: 100%; width: 0; background: var(--accent); border-radius: 999px; transition: width .3s; }
+  .bar-fill.warn { background: var(--warn); } .bar-fill.bad { background: var(--bad); }
+  .hint { color: var(--muted); font-size: 13px; margin-top: 10px; font-weight: 300; }
+
+  /* Add form */
+  .preview { font-size: 12.5px; color: var(--muted); min-height: 19px; margin: 4px 2px 8px; }
+  .preview.bad { color: var(--bad); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 5px 12px; font-size: 13px; }
+  .chip.on { background: var(--accent-soft); font-weight: 600; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+  #note { margin-bottom: 8px; }
+  .form-btns { display: flex; gap: 8px; margin-top: 12px; }
+  .form-btns .primary { flex: 1; padding: 10px; font-size: 14.5px; }
+
+  /* Categories */
+  .cat-row { display: block; width: 100%; text-align: left; border: none; background: none; padding: 8px 6px; border-radius: 10px; }
+  .cat-row:hover, .cat-row.active { background: var(--bg); color: var(--text); }
+  .cat-row.active { box-shadow: inset 0 0 0 1px var(--accent); }
+  .cat-top { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+  .cat-name { flex: 1; }
+  .cat-amt { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .cat-pct { color: var(--muted); font-size: 12.5px; width: 38px; text-align: right; }
+  .cat-bar { height: 6px; background: var(--bg); border-radius: 999px; margin-top: 6px; overflow: hidden; }
+  .cat-row:hover .cat-bar, .cat-row.active .cat-bar { background: var(--card); }
+  .cat-bar div { height: 100%; border-radius: 999px; }
+
+  /* Donut */
+  .cat-wrap { display: flex; gap: 20px; align-items: center; }
+  @media (max-width: 560px) { .cat-wrap { flex-direction: column; align-items: stretch; } }
+  .donut { position: relative; width: 180px; height: 180px; flex-shrink: 0; border-radius: 50%; align-self: center; transition: background .3s; }
+  .donut::after { content: ""; position: absolute; inset: 26px; border-radius: 50%; background: var(--card); }
+  .donut-c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; z-index: 1; padding: 34px; }
+  .donut-l { font-size: 12px; color: var(--muted); line-height: 1.3; }
+  .donut-v { font-size: 17px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  #cats { flex: 1; min-width: 0; max-height: 260px; overflow-y: auto; }
+
+  /* List */
+  .h-actions { display: flex; gap: 6px; align-items: center; }
+  .filter-tag { display: inline-flex; align-items: center; gap: 4px; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 4px 2px 10px; font-size: 12px; text-transform: none; letter-spacing: 0; }
+  .filter-tag button { padding: 0 6px; color: var(--accent); }
+  .day { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); font-weight: 600; padding: 16px 6px 6px; border-bottom: 1px solid var(--border); }
+  .day:first-child { padding-top: 0; }
+  .item { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: none; border-bottom: 1px solid var(--border); border-radius: 0; background: none; padding: 10px 6px; font-size: 14.5px; }
+  .item:hover { background: var(--bg); color: var(--text); border-color: var(--border); }
+  .item.editing { background: var(--accent-soft); }
+  .it-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .it-note { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .it-cat { font-size: 12px; color: var(--muted); }
+  .it-amt { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .empty { color: var(--muted); font-size: 13.5px; padding: 8px 4px; }
+
+  /* Chart */
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; text-transform: none; letter-spacing: 0; }
+  .seg button { border: none; border-radius: 0; padding: 4px 10px; font-size: 12.5px; background: var(--card); color: var(--muted); }
+  .seg button + button { border-left: 1px solid var(--border); }
+  .seg button.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .chart { display: flex; gap: 6px; height: 220px; }
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; border: none; background: none; padding: 0; border-radius: 8px 8px 0 0; cursor: pointer; }
+  .col:hover { background: var(--bg); color: inherit; }
+  .col.cur { background: var(--accent-soft); }
+  .col-track { flex: 1; position: relative; }
+  .stack { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 62%; max-width: 44px; display: flex; flex-direction: column-reverse; border-radius: 6px 6px 0 0; overflow: hidden; transition: height .3s; }
+  .stack div { flex-shrink: 0; }
+  .col-val { position: absolute; left: 0; right: 0; text-align: center; font-size: 11.5px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .col-val.over { color: var(--bad); }
+  .b-line { position: absolute; left: 10%; right: 10%; border-top: 2px dashed var(--muted); opacity: .6; }
+  .col-lbl { text-align: center; font-size: 12px; color: var(--muted); padding: 6px 0 4px; border-top: 1px solid var(--border); white-space: nowrap; }
+  .col.cur .col-lbl { color: var(--accent); font-weight: 700; }
+  @media (max-width: 560px) { .chart.dense .col-val { display: none; } .chart.dense { gap: 2px; } }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .b-src { font-size: 12px; color: var(--muted); font-weight: 300; }
+
+  /* Login */
+  .login { max-width: 380px; margin: 10vh auto 0; }
+  .login .sub { color: var(--muted); margin: 0 0 18px; font-weight: 300; }
+  .login form > * + * { margin-top: 10px; }
+  .login .primary { width: 100%; padding: 11px; font-size: 14.5px; }
+  .err { color: var(--bad); font-size: 13px; min-height: 19px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px);
+    background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 14px;
+    opacity: 0; pointer-events: none; transition: .2s; z-index: 10;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast.bad { background: var(--bad); color: #fff; }
+
+  /* Ngày quan trọng */
+  .today-line { color: var(--muted); font-size: 13.5px; font-weight: 300; margin-top: 2px; }
+  #add-form > * + * { margin-top: 10px; }
+  #add-form .chips { margin-bottom: 0; }
+  .seg.cal { display: flex; }
+  .seg.cal button { flex: 1; padding: 8px; font-size: 13.5px; }
+  .date-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  select.text { cursor: pointer; }
+  #add-form .preview { margin: 4px 2px 0; }
+  .ev { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; border: none; border-bottom: 1px solid var(--border); border-radius: 0; background: none; padding: 10px 6px; font-size: 14.5px; }
+  .ev:hover { background: var(--bg); color: var(--text); border-color: var(--border); }
+  .ev.ro { cursor: default; } .ev.ro:hover { background: none; }
+  .ev.editing { background: var(--accent-soft); }
+  .ev-date { width: 48px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; border-radius: 10px; padding: 3px 0 4px; background: var(--bg); border-top: 3px solid var(--muted); }
+  .ev:hover .ev-date { background: var(--card); }
+  .ev-d { font-size: 18px; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums; }
+  .ev-m { font-size: 11px; color: var(--muted); }
+  .ev-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .ev-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ev-sub { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ev-left { font-size: 12.5px; font-weight: 600; white-space: nowrap; padding: 3px 10px; border-radius: 999px; background: var(--bg); color: var(--muted); }
+  .ev-left.now { background: var(--accent); color: #fff; }
+  .ev-left.soon { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
+  .month-h { font-size: 12.5px; color: var(--muted); font-weight: 600; padding: 16px 6px 6px; border-bottom: 1px solid var(--border); }
+  .month-h:first-child { padding-top: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ĐĂNG NHẬP -->
+  <div class="card login" id="login-view" hidden="">
+    <h1>Ngày quan trọng</h1>
+    <p class="sub">Đăng nhập để tiếp tục</p>
+    <form id="login-form">
+      <input class="text" id="email" type="email" placeholder="Email" autocomplete="username" required="">
+      <input class="text" id="password" type="password" placeholder="Mật khẩu" autocomplete="current-password" required="">
+      <button class="primary" id="login-btn" type="submit">Đăng nhập</button>
+    </form>
+    <div class="err" id="login-err"></div>
+  </div>
+
+  <!-- APP -->
+  <div id="app-view" hidden="">
+    <header class="top">
+      <div>
+        <a class="back" href="../">← Trang chủ</a>
+        <h1>Ngày quan trọng</h1>
+        <div class="today-line" id="today-line"></div>
+      </div>
+      <div class="top-right"><button id="logout">Đăng xuất</button></div>
+    </header>
+
+    <div class="grid">
+      <div class="card span-5" id="add-card">
+        <h2 id="form-title">Thêm ngày</h2>
+        <form id="add-form">
+          <input class="text" id="title" placeholder="Tên" maxlength="100" autocomplete="off">
+          <div class="chips" id="kinds"></div>
+          <div class="seg cal" id="cal">
+            <button type="button" data-c="solar">Dương lịch</button>
+            <button type="button" data-c="lunar">Âm lịch</button>
+          </div>
+          <div class="date-row">
+            <select class="text" id="day" aria-label="Ngày"></select>
+            <select class="text" id="month" aria-label="Tháng"></select>
+            <input class="text" id="year" type="number" placeholder="Năm" min="1900" max="2100" inputmode="numeric">
+          </div>
+          <div class="preview" id="date-preview"></div>
+          <input class="text" id="note" placeholder="Ghi chú" maxlength="200" autocomplete="off">
+          <div class="form-btns">
+            <button class="primary" id="save-btn" type="submit">Thêm</button>
+            <button type="button" id="cancel-btn" hidden="">Hủy</button>
+            <button type="button" class="danger" id="del-btn" hidden="">Xóa</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card span-7">
+        <h2>Sắp tới <button class="ghost" id="hol-toggle"></button></h2>
+        <div id="upcoming"></div>
+      </div>
+
+      <div class="card span-12">
+        <h2>Sau đó</h2>
+        <div id="later"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/* ============ CẤU HÌNH — sửa ở đây ============ */
+const CONFIG = {
+  supabaseUrl: "https://uopbhptviwdgioibsfir.supabase.co",
+  supabaseKey: "sb_publishable_yRmqUjK5MXuLnBQes4EtPA_LktsUTuA",   // dùng chung project với Chi tiêu
+  upcomingDays: 30,          // "Sắp tới" = trong bao nhiêu ngày
+  kinds: [
+    { id: "sinh-nhat", name: "Sinh nhật", color: "#ec4899", cal: "solar" },
+    { id: "ky-niem",   name: "Kỷ niệm",   color: "#a855f7", cal: "solar" },
+    { id: "ngay-gio",  name: "Ngày giỗ",  color: "#64748b", cal: "lunar" },
+    { id: "khac",      name: "Khác",      color: "#0ea5e9", cal: "solar" },
+  ],
+  holidays: [
+    ["Tết Dương lịch", "solar", 1, 1], ["Valentine", "solar", 14, 2], ["Quốc tế Phụ nữ", "solar", 8, 3],
+    ["Giải phóng miền Nam", "solar", 30, 4], ["Quốc tế Lao động", "solar", 1, 5], ["Quốc tế Thiếu nhi", "solar", 1, 6],
+    ["Quốc khánh", "solar", 2, 9], ["Phụ nữ Việt Nam", "solar", 20, 10], ["Nhà giáo Việt Nam", "solar", 20, 11],
+    ["Giáng sinh", "solar", 25, 12],
+    ["Tết Nguyên Đán", "lunar", 1, 1], ["Rằm tháng Giêng", "lunar", 15, 1], ["Giỗ Tổ Hùng Vương", "lunar", 10, 3],
+    ["Tết Đoan Ngọ", "lunar", 5, 5], ["Lễ Vu Lan", "lunar", 15, 7], ["Tết Trung thu", "lunar", 15, 8],
+    ["Ông Công Ông Táo", "lunar", 23, 12],
+  ],
+};
+/* ============================================== */
+
+/* ---------- Âm lịch Việt Nam (thuật toán Hồ Ngọc Đức, múi giờ +7) ---------- */
+const TZ = 7;
+function jdFromDate(dd, mm, yy) {
+  const a = Math.floor((14 - mm) / 12), y = yy + 4800 - a, m = mm + 12 * a - 3;
+  let jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+  if (jd < 2299161) jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - 32083;
+  return jd;
+}
+function jdToDate(jd) {
+  let b, c;
+  if (jd > 2299160) { const a = jd + 32044; b = Math.floor((4 * a + 3) / 146097); c = a - Math.floor((b * 146097) / 4); }
+  else { b = 0; c = jd + 32082; }
+  const d = Math.floor((4 * c + 3) / 1461), e = c - Math.floor((1461 * d) / 4), m = Math.floor((5 * e + 2) / 153);
+  return [e - Math.floor((153 * m + 2) / 5) + 1, m + 3 - 12 * Math.floor(m / 10), b * 100 + d - 4800 + Math.floor(m / 10)];
+}
+function newMoon(k) {
+  const T = k / 1236.85, T2 = T * T, T3 = T2 * T, dr = Math.PI / 180;
+  let jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+  jd1 += 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+  const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+  const Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+  const F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+  let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
+  C1 = C1 - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr) - 0.0004 * Math.sin(dr * 3 * Mpr);
+  C1 = C1 + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr));
+  C1 = C1 - 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M));
+  C1 = C1 - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
+  C1 = C1 + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+  const deltat = T < -11 ? 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3
+    : -0.000278 + 0.000265 * T + 0.000262 * T2;
+  return jd1 + C1 - deltat;
+}
+function sunLongitude(jdn) {
+  const T = (jdn - 2451545.0) / 36525, T2 = T * T, dr = Math.PI / 180;
+  const M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+  const L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+  let DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M);
+  DL += (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
+  let L = (L0 + DL) * dr;
+  return L - Math.PI * 2 * Math.floor(L / (Math.PI * 2));
+}
+const getSunLongitude = (dn, tz) => Math.floor((sunLongitude(dn - 0.5 - tz / 24) / Math.PI) * 6);
+const getNewMoonDay = (k, tz) => Math.floor(newMoon(k) + 0.5 + tz / 24);
+function getLunarMonth11(yy, tz) {
+  const k = Math.floor((jdFromDate(31, 12, yy) - 2415021) / 29.530588853);
+  let nm = getNewMoonDay(k, tz);
+  if (getSunLongitude(nm, tz) >= 9) nm = getNewMoonDay(k - 1, tz);
+  return nm;
+}
+function getLeapMonthOffset(a11, tz) {
+  const k = Math.floor((a11 - 2415021.076998695) / 29.530588853 + 0.5);
+  let last, i = 1, arc = getSunLongitude(getNewMoonDay(k + i, tz), tz);
+  do { last = arc; i++; arc = getSunLongitude(getNewMoonDay(k + i, tz), tz); } while (arc !== last && i < 14);
+  return i - 1;
+}
+function solarToLunar(dd, mm, yy, tz = TZ) {
+  const dn = jdFromDate(dd, mm, yy), k = Math.floor((dn - 2415021.076998695) / 29.530588853);
+  let monthStart = getNewMoonDay(k + 1, tz);
+  if (monthStart > dn) monthStart = getNewMoonDay(k, tz);
+  let a11 = getLunarMonth11(yy, tz), b11 = a11, lunarYear;
+  if (a11 >= monthStart) { lunarYear = yy; a11 = getLunarMonth11(yy - 1, tz); }
+  else { lunarYear = yy + 1; b11 = getLunarMonth11(yy + 1, tz); }
+  const lunarDay = dn - monthStart + 1, diff = Math.floor((monthStart - a11) / 29);
+  let leap = 0, lunarMonth = diff + 11;
+  if (b11 - a11 > 365) {
+    const lmd = getLeapMonthOffset(a11, tz);
+    if (diff >= lmd) { lunarMonth = diff + 10; if (diff === lmd) leap = 1; }
+  }
+  if (lunarMonth > 12) lunarMonth -= 12;
+  if (lunarMonth >= 11 && diff < 4) lunarYear -= 1;
+  return [lunarDay, lunarMonth, lunarYear, leap];
+}
+function lunarToSolar(ld, lm, ly, leap = 0, tz = TZ) {
+  let a11, b11;
+  if (lm < 11) { a11 = getLunarMonth11(ly - 1, tz); b11 = getLunarMonth11(ly, tz); }
+  else { a11 = getLunarMonth11(ly, tz); b11 = getLunarMonth11(ly + 1, tz); }
+  const k = Math.floor(0.5 + (a11 - 2415021.076998695) / 29.530588853);
+  let off = lm - 11; if (off < 0) off += 12;
+  if (b11 - a11 > 365) {
+    const leapOff = getLeapMonthOffset(a11, tz);
+    let leapMonth = leapOff - 2; if (leapMonth < 0) leapMonth += 12;
+    if (leap && lm !== leapMonth) return null;
+    if (leap || off >= leapOff) off += 1;
+  }
+  return jdToDate(getNewMoonDay(k + off, tz) + ld - 1);
+}
+const CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
+const CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+const canChi = (y) => CAN[(y + 6) % 10] + " " + CHI[(y + 8) % 12];
+
+const $ = (id) => document.getElementById(id);
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const lsGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const KIND = Object.fromEntries(CONFIG.kinds.map((k) => [k.id, k]));
+const kindOf = (id) => id === "le" ? { name: "Ngày lễ", color: "#f97316" } : KIND[id] || { name: "Khác", color: "#94a3b8" };
+const HOLIDAYS = CONFIG.holidays.map(([title, calendar, day, month], i) =>
+  ({ id: "h" + i, title, calendar, day, month, year: null, kind: "le", note: "", holiday: true }));
+const DIM = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+const isLeap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+const dayNum = (y, m, d) => Math.round(Date.UTC(y, m - 1, d) / 864e5);
+const weekday = (y, m, d) => cap(new Date(y, m - 1, d).toLocaleDateString("vi-VN", { weekday: "long" }));
+
+function toast(msg, bad) {
+  const t = $("toast"); t.textContent = msg; t.className = "toast show" + (bad ? " bad" : "");
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => (t.className = "toast"), 2500);
+}
+
+/* ---------- Tính ngày ---------- */
+// Ngày dương lịch của sự kiện trong năm y (năm âm lịch nếu là sự kiện âm lịch)
+function solarOf(ev, y) {
+  if (ev.calendar === "lunar") {
+    let r = lunarToSolar(ev.day, ev.month, y, 0);
+    if (r && ev.day === 30) {           // tháng thiếu không có ngày 30 → dùng ngày 29
+      const back = solarToLunar(r[0], r[1], r[2]);
+      if (back[1] !== ev.month || back[3]) r = lunarToSolar(29, ev.month, y, 0);
+    }
+    return r;
+  }
+  const d = ev.month === 2 && ev.day === 29 && !isLeap(y) ? 28 : ev.day;
+  return [d, ev.month, y];
+}
+function todayNum() { const n = new Date(); return dayNum(n.getFullYear(), n.getMonth() + 1, n.getDate()); }
+function nextOf(ev) {
+  const t = todayNum(), ty = new Date().getFullYear();
+  let best = null;
+  for (const y of [ty - 1, ty, ty + 1]) {
+    const r = solarOf(ev, y); if (!r) continue;
+    const n = dayNum(r[2], r[1], r[0]);
+    if (n >= t && (!best || n < best.n)) best = { n, d: r[0], m: r[1], y: r[2], calYear: y, diff: n - t };
+  }
+  return best;
+}
+const leftText = (diff) => diff === 0 ? "Hôm nay" : diff === 1 ? "Ngày mai" : `Còn ${diff} ngày`;
+function countText(ev, occ) {
+  if (!ev.year) return "";
+  const n = occ.calYear - ev.year;
+  if (n <= 0) return "";
+  return ev.kind === "sinh-nhat" ? `tròn ${n} tuổi` : `${n} năm`;
+}
+
+function renderToday() {
+  const n = new Date(), d = n.getDate(), m = n.getMonth() + 1, y = n.getFullYear();
+  const [ld, lm, ly, leap] = solarToLunar(d, m, y);
+  $("today-line").textContent = `${weekday(y, m, d)}, ${d}/${m}/${y} · Âm lịch ${ld}/${lm}${leap ? " nhuận" : ""} năm ${canChi(ly)}`;
+}
+
+/* ---------- Trạng thái & Supabase ---------- */
+const now0 = new Date();
+const state = {
+  session: null, events: [], editing: null,
+  kind: CONFIG.kinds[0].id, cal: "solar", holidays: lsGet("nqt.holidays") !== "0",
+};
+const configured = !CONFIG.supabaseUrl.includes("YOUR-PROJECT") && !CONFIG.supabaseKey.endsWith("...");
+let sb = null;
+
+function show() {
+  const logged = !!state.session;
+  $("login-view").hidden = logged;
+  $("app-view").hidden = !logged;
+  if (logged) load();
+}
+if (!window.supabase) {
+  $("login-view").hidden = false; $("login-form").hidden = true;
+  $("login-err").textContent = "Không tải được thư viện Supabase. Kiểm tra kết nối mạng.";
+} else if (!configured) {
+  $("login-view").hidden = false; $("login-form").hidden = true;
+  $("login-err").textContent = "Chưa cấu hình Supabase: sửa supabaseUrl và supabaseKey trong CONFIG.";
+} else {
+  sb = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey);
+  sb.auth.onAuthStateChange((event, session) => {
+    const had = !!state.session;
+    state.session = session;
+    if (event === "INITIAL_SESSION" || had !== !!session) setTimeout(show, 0);
+  });
+}
+$("login-form").onsubmit = async (e) => {
+  e.preventDefault();
+  $("login-err").textContent = ""; $("login-btn").disabled = true;
+  const { error } = await sb.auth.signInWithPassword({ email: $("email").value.trim(), password: $("password").value });
+  $("login-btn").disabled = false;
+  if (error) $("login-err").textContent = error.message === "Invalid login credentials" ? "Sai email hoặc mật khẩu." : error.message;
+};
+$("logout").onclick = () => { state.events = []; sb.auth.signOut(); };
+
+async function load() {
+  renderToday();
+  $("upcoming").innerHTML = `<div class="empty">Đang tải…</div>`;
+  const { data, error } = await sb.from("events").select("id,title,kind,calendar,day,month,year,note");
+  if (error) {
+    const tip = /events/.test(error.message) ? " (đã chạy ngay-quan-trong/schema.sql chưa?)" : "";
+    toast("Lỗi tải dữ liệu: " + error.message + tip, true);
+    $("upcoming").innerHTML = `<div class="empty">Không tải được dữ liệu.${tip}</div>`;
+    return;
+  }
+  state.events = data || [];
+  render();
+}
+
+/* ---------- Danh sách ---------- */
+function row({ ev, occ }) {
+  const k = kindOf(ev.kind);
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "ev" + (ev.holiday ? " ro" : "") + (state.editing === ev.id ? " editing" : "");
+  b.innerHTML = `<span class="ev-date"><span class="ev-d"></span><span class="ev-m"></span></span>
+    <span class="ev-main"><span class="ev-title"></span><span class="ev-sub"></span></span><span class="ev-left"></span>`;
+  b.querySelector(".ev-date").style.borderTopColor = k.color;
+  b.querySelector(".ev-d").textContent = occ.d;
+  b.querySelector(".ev-m").textContent = "Th" + occ.m;
+  b.querySelector(".ev-title").textContent = ev.title;
+  const sub = [weekday(occ.y, occ.m, occ.d), k.name];
+  if (ev.calendar === "lunar") sub.push(`Âm lịch ${ev.day}/${ev.month}`);
+  const c = countText(ev, occ); if (c) sub.push(c);
+  if (ev.note) sub.push(ev.note);
+  b.querySelector(".ev-sub").textContent = sub.join(" · ");
+  const left = b.querySelector(".ev-left");
+  left.textContent = leftText(occ.diff);
+  left.className = "ev-left" + (occ.diff === 0 ? " now" : occ.diff <= 7 ? " soon" : "");
+  if (ev.holiday) b.tabIndex = -1; else { b.title = "Bấm để sửa"; b.onclick = () => startEdit(ev); }
+  return b;
+}
+
+function render() {
+  $("hol-toggle").textContent = state.holidays ? "Ẩn ngày lễ" : "Hiện ngày lễ";
+  const all = [...state.events, ...(state.holidays ? HOLIDAYS : [])]
+    .map((ev) => ({ ev, occ: nextOf(ev) })).filter((x) => x.occ)
+    .sort((a, b) => a.occ.n - b.occ.n || (a.ev.holiday ? 1 : 0) - (b.ev.holiday ? 1 : 0) || a.ev.title.localeCompare(b.ev.title, "vi"));
+  const up = all.filter((x) => x.occ.diff <= CONFIG.upcomingDays);
+  const later = all.filter((x) => x.occ.diff > CONFIG.upcomingDays);
+
+  const ub = $("upcoming"); ub.innerHTML = "";
+  if (!up.length) ub.innerHTML = `<div class="empty">Không có ngày nào trong ${CONFIG.upcomingDays} ngày tới.</div>`;
+  up.forEach((x) => ub.appendChild(row(x)));
+
+  const lb = $("later"); lb.innerHTML = "";
+  if (!later.length) { lb.innerHTML = `<div class="empty">${all.length ? "Không còn ngày nào khác." : "Chưa có ngày nào."}</div>`; return; }
+  let key = "";
+  later.forEach((x) => {
+    const k = `${x.occ.y}-${x.occ.m}`;
+    if (k !== key) {
+      key = k;
+      const h = document.createElement("div"); h.className = "month-h";
+      h.textContent = `Tháng ${x.occ.m}/${x.occ.y}`; lb.appendChild(h);
+    }
+    lb.appendChild(row(x));
+  });
+}
+$("hol-toggle").onclick = () => { state.holidays = !state.holidays; lsSet("nqt.holidays", state.holidays ? "1" : "0"); render(); };
+
+/* ---------- Form ---------- */
+function renderKinds() {
+  const box = $("kinds"); box.innerHTML = "";
+  CONFIG.kinds.forEach((k) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip" + (state.kind === k.id ? " on" : "");
+    b.innerHTML = `<span class="dot"></span><span></span>`;
+    b.firstChild.style.background = k.color; b.lastChild.textContent = k.name;
+    if (state.kind === k.id) b.style.borderColor = k.color;
+    b.onclick = () => { state.kind = k.id; if (!state.editing) state.cal = k.cal; renderKinds(); renderCal(); };
+    box.appendChild(b);
+  });
+}
+function fillSelect(sel, max, label) {
+  const cur = Number(sel.value) || 1;
+  sel.innerHTML = Array.from({ length: max }, (_, i) => `<option value="${i + 1}">${label} ${i + 1}</option>`).join("");
+  sel.value = Math.min(cur, max);
+}
+function renderCal() {
+  document.querySelectorAll("#cal button").forEach((b) => b.classList.toggle("on", b.dataset.c === state.cal));
+  fillSelect($("day"), state.cal === "lunar" ? 30 : 31, "Ngày");
+  preview();
+}
+document.querySelectorAll("#cal button").forEach((b) => (b.onclick = () => { state.cal = b.dataset.c; renderCal(); }));
+
+function formEv() {
+  const y = $("year").value.trim();
+  return {
+    title: $("title").value.trim(), kind: state.kind, calendar: state.cal,
+    day: Number($("day").value), month: Number($("month").value),
+    year: y === "" ? null : Number(y), note: $("note").value.trim(),
+  };
+}
+const validDate = (ev) => ev.calendar === "lunar" || ev.day <= DIM[ev.month - 1];
+function preview() {
+  const ev = formEv(), p = $("date-preview");
+  if (!validDate(ev)) { p.textContent = `Tháng ${ev.month} không có ngày ${ev.day}`; p.className = "preview bad"; return; }
+  const occ = nextOf(ev); p.className = "preview";
+  if (!occ) { p.textContent = ""; return; }
+  const c = countText(ev, occ);
+  p.textContent = `Lần tới: ${weekday(occ.y, occ.m, occ.d)}, ${occ.d}/${occ.m}/${occ.y}` + (ev.calendar === "lunar" ? " dương lịch" : "")
+    + ` · ${leftText(occ.diff).toLowerCase()}` + (c ? ` · ${c}` : "");
+}
+["day", "month", "year"].forEach((id) => $(id).addEventListener("input", preview));
+$("day").addEventListener("change", preview); $("month").addEventListener("change", preview);
+
+function resetForm() {
+  const n = new Date();
+  state.editing = null; state.kind = CONFIG.kinds[0].id; state.cal = "solar";
+  $("title").value = ""; $("year").value = ""; $("note").value = "";
+  fillSelect($("month"), 12, "Tháng"); $("month").value = n.getMonth() + 1;
+  fillSelect($("day"), 31, "Ngày"); $("day").value = n.getDate();
+  $("form-title").textContent = "Thêm ngày"; $("save-btn").textContent = "Thêm";
+  $("cancel-btn").hidden = true; $("del-btn").hidden = true;
+  renderKinds(); renderCal();
+}
+function startEdit(ev) {
+  state.editing = ev.id; state.kind = ev.kind; state.cal = ev.calendar;
+  $("title").value = ev.title; $("year").value = ev.year || ""; $("note").value = ev.note || "";
+  $("month").value = ev.month; renderKinds(); renderCal(); $("day").value = ev.day; preview();
+  $("form-title").textContent = "Sửa ngày"; $("save-btn").textContent = "Lưu thay đổi";
+  $("cancel-btn").hidden = false; $("del-btn").hidden = false;
+  render();
+  $("add-card").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+$("add-form").onsubmit = async (e) => {
+  e.preventDefault();
+  const ev = formEv();
+  if (!ev.title) { toast("Nhập tên", true); $("title").focus(); return; }
+  if (!validDate(ev)) return toast("Ngày không hợp lệ", true);
+  if (ev.year !== null && (!Number.isInteger(ev.year) || ev.year < 1900 || ev.year > 2100)) return toast("Năm không hợp lệ", true);
+  $("save-btn").disabled = true;
+  const { error } = state.editing
+    ? await sb.from("events").update(ev).eq("id", state.editing)
+    : await sb.from("events").insert(ev);
+  $("save-btn").disabled = false;
+  if (error) return toast("Lỗi: " + error.message, true);
+  toast(state.editing ? "Đã cập nhật" : "Đã thêm " + ev.title);
+  resetForm(); await load(); $("title").focus();
+};
+$("cancel-btn").onclick = () => { resetForm(); render(); };
+$("del-btn").onclick = async () => {
+  if (!confirm("Xóa ngày này?")) return;
+  const { error } = await sb.from("events").delete().eq("id", state.editing);
+  if (error) return toast("Lỗi: " + error.message, true);
+  toast("Đã xóa"); resetForm(); await load();
+};
+
+// Qua ngày mới thì tính lại
+let lastDay = todayNum();
+setInterval(() => { if (todayNum() !== lastDay) { lastDay = todayNum(); renderToday(); if (state.session) render(); } }, 60000);
+
+resetForm();
+/* ---------- Cài như app (PWA) ---------- */
+try {
+  if ("serviceWorker" in navigator && window.isSecureContext) navigator.serviceWorker.register("../sw.js").catch(() => {});
+} catch {}
+</script>
+
+
+</body></html>

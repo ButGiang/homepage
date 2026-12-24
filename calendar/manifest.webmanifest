@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Ngày quan trọng",
-  "short_name": "Ngày quan trọng",
+  "name": "Calendar",
+  "short_name": "Calendar",
   "lang": "vi",
   "start_url": "./",
   "scope": "./",

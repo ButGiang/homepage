@@ -472,7 +472,7 @@
   --z-above-subtask-modal: 10001 !important;
 }</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ngày quan trọng</title>
+<title>Calendar</title>
 <link rel="icon" type="image/png" href="../icons/ngay-quan-trong-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/ngay-quan-trong-180.png">
@@ -480,7 +480,7 @@
 <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Ngày quan trọng">
+<meta name="apple-mobile-web-app-title" content="Calendar">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -640,7 +640,7 @@
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
   .toast.bad { background: var(--bad); color: #fff; }
 
-  /* Ngày quan trọng */
+  /* Calendar */
   .today-line { color: var(--muted); font-size: 13.5px; font-weight: 300; margin-top: 2px; }
   #add-form > * + * { margin-top: 10px; }
   #add-form .chips { margin-bottom: 0; }
@@ -672,7 +672,7 @@
 
   <!-- ĐĂNG NHẬP -->
   <div class="card login" id="login-view" hidden="">
-    <h1>Ngày quan trọng</h1>
+    <h1>Calendar</h1>
     <p class="sub">Đăng nhập để tiếp tục</p>
     <form id="login-form">
       <input class="text" id="email" type="email" placeholder="Email" autocomplete="username" required="">
@@ -687,7 +687,7 @@
     <header class="top">
       <div>
         <a class="back" href="../">← Trang chủ</a>
-        <h1>Ngày quan trọng</h1>
+        <h1>Calendar</h1>
         <div class="today-line" id="today-line"></div>
       </div>
       <div class="top-right"><button id="logout">Đăng xuất</button></div>
@@ -945,7 +945,7 @@ async function load() {
   $("upcoming").innerHTML = `<div class="empty">Đang tải…</div>`;
   const { data, error } = await sb.from("events").select("id,title,kind,calendar,day,month,year,note");
   if (error) {
-    const tip = /events/.test(error.message) ? " (đã chạy ngay-quan-trong/schema.sql chưa?)" : "";
+    const tip = /events/.test(error.message) ? " (đã chạy calendar/schema.sql chưa?)" : "";
     toast("Lỗi tải dữ liệu: " + error.message + tip, true);
     $("upcoming").innerHTML = `<div class="empty">Không tải được dữ liệu.${tip}</div>`;
     return;

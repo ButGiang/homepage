@@ -1,68 +1,68 @@
 <!DOCTYPE html>
 <html lang="vi"><head>
 <meta charset="UTF-8"><style id="qw-theme">:root {
-  --color-bg: #faf9fc !important;
-  --color-text: #131920 !important;
+  --color-bg: #F9F9FB !important;
+  --color-text: #000000 !important;
   --chat-column-base: 720px !important;
   --chat-column-max: clamp(888px, 50vw, 1200px) !important;
   --color-navbar-bg: #f9f9fb !important;
-  --color-navbar-fg: #131920 !important;
-  --color-navbar-divider: #0000001f !important;
-  --color-leftnav-bg: #fff !important;
+  --color-navbar-fg: #000000 !important;
+  --color-navbar-divider: color-mix(in srgb, #000000 12%, transparent) !important;
+  --color-leftnav-bg: #F5F5F5 !important;
   --color-bg-chat-view: #f9f9fb !important;
-  --color-bg-secondary: #fff !important;
+  --color-bg-secondary: #FFFFFF !important;
   --color-bg-tertiary: #f9fafb !important;
   --color-bg-hover: #f3f4f6 !important;
   --color-surface: #f9fafb !important;
   --color-surface-hover: #f3f4f6 !important;
   --color-surface-active: #e5e7eb !important;
-  --color-border: #0000001f !important;
+  --color-border: color-mix(in srgb, #000000 12%, transparent) !important;
   --color-border-light: #0000000f !important;
   --color-border-strong: #d1d5db !important;
   --background-toggle-off-default: #fff0 !important;
-  --color-primary: #4200db !important;
-  --color-primary-dark: #35009e !important;
-  --color-primary-light: #8575ff !important;
-  --color-primary-bg: #e8e6ff !important;
-  --color-primary-hover-border: #35009e !important;
-  --color-nav-icon-active: #4200db !important;
+  --color-primary: #4200DB !important;
+  --color-primary-dark: color-mix(in srgb, #4200DB, black 20%) !important;
+  --color-primary-light: color-mix(in srgb, #4200DB, white 40%) !important;
+  --color-primary-bg: color-mix(in srgb, #4200DB 15%, transparent) !important;
+  --color-primary-hover-border: color-mix(in srgb, #4200DB, black 20%) !important;
+  --color-nav-icon-active: #4200DB !important;
   --color-nav-hover-border: #4200db !important;
-  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent) !important;
-  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent) !important;
-  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent) !important;
-  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent) !important;
-  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent) !important;
-  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent) !important;
-  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent) !important;
-  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent) !important;
-  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent) !important;
-  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent) !important;
-  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent) !important;
-  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent) !important;
-  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent) !important;
-  --color-focus-ring: #4200db !important;
-  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent) !important;
-  --color-sidebar-hover-solid: color-mix(in srgb, #4200db 12%, #faf9fc) !important;
+  --color-primary-alpha-3: color-mix(in srgb, #4200DB 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #4200DB 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #4200DB 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #4200DB 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #4200DB 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #4200DB 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #4200DB 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #4200DB 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #4200DB 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #4200DB 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #4200DB 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #4200DB 12%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #4200DB 30%, transparent) !important;
+  --color-focus-ring: #4200DB !important;
+  --color-sidebar-hover: color-mix(in srgb, #4200DB 12%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #4200DB 12%, #F9F9FB) !important;
   --block-selection-outline-offset: 2px !important;
-  --color-accent: #4200db !important;
-  --color-accent-foreground: #4200db !important;
-  --color-accent-dark: #35009e !important;
-  --color-accent-light: #e8e6ff !important;
+  --color-accent: #4200DB !important;
+  --color-accent-foreground: #FFFFFF !important;
+  --color-accent-dark: color-mix(in srgb, #4200DB, black 20%) !important;
+  --color-accent-light: color-mix(in srgb, #4200DB 15%, transparent) !important;
   --color-accent-inverse: #fff !important;
-  --color-link: #4200db !important;
+  --color-link: #4200DB !important;
   --color-brand-ai-gradient-start: #6842ff !important;
   --color-brand-ai-gradient-mid: #d600ba !important;
   --color-brand-ai-gradient-end: #ff4b14 !important;
   --color-brand-kiro: #9147ff !important;
-  --color-primary-gradient-end: #e8e6ff !important;
+  --color-primary-gradient-end: color-mix(in srgb, #4200DB 15%, transparent) !important;
   --color-primary-bg-solid: #e8e6ff !important;
   --color-user-bubble: #f3f3f7 !important;
   --color-user-bubble-text: #131920 !important;
-  --color-text-secondary: #5e5e5e !important;
+  --color-text-secondary: #000000 !important;
   --color-text-tertiary: #656871 !important;
-  --color-text-muted: #656871 !important;
-  --color-text-on-primary: #fff !important;
-  --color-success: #00802f !important;
+  --color-text-muted: color-mix(in srgb, #000000 60%, #F9F9FB) !important;
+  --color-text-on-primary: #FFFFFF !important;
+  --color-success: #27700E !important;
   --color-success-dark: #00471e !important;
   --color-success-light: #d9ffd6 !important;
   --color-success-hover: #005c26 !important;
@@ -71,7 +71,7 @@
   --color-success-foreground: #00802f !important;
   --color-success-dark-foreground: #00471e !important;
   --color-success-text: #00471e !important;
-  --color-error: #db0000 !important;
+  --color-error: #C82745 !important;
   --color-error-dark: #700000 !important;
   --color-error-light: #ffe0e0 !important;
   --color-error-hover: #ffe0e0 !important;
@@ -82,7 +82,7 @@
   --color-error-dark-foreground: #700000 !important;
   --color-error-inverse: #fff !important;
   --color-error-text: #700000 !important;
-  --color-warning: #f2b100 !important;
+  --color-warning: #FF9800 !important;
   --color-warning-dark: #573a00 !important;
   --color-warning-light: #fffbbd !important;
   --color-warning-hover: #db9200 !important;
@@ -93,7 +93,7 @@
   --color-warning-inverse: #573a00 !important;
   --color-surface-warning: #fffbbd !important;
   --color-text-warning: #573a00 !important;
-  --color-info: #006ce0 !important;
+  --color-info: #2196F3 !important;
   --color-info-dark: #002a66 !important;
   --color-info-light: #d1f1ff !important;
   --color-info-hover: #003b8f !important;
@@ -104,7 +104,7 @@
   --color-info-inverse: #fff !important;
   --color-overlay: #00000080 !important;
   --color-shadow: #00000014 !important;
-  --color-hover: #0000000d !important;
+  --color-hover: color-mix(in srgb, #000000 8%, transparent) !important;
   --color-tooltip-bg: #000000d9 !important;
   --color-tooltip-text: #fff !important;
   --color-voice-purple: #8575ff !important;
@@ -186,7 +186,7 @@
   --qs-main: #f9f9fb !important;
   --qs-primary-foreground: #131920 !important;
   --qs-secondary-foreground: #656871 !important;
-  --qs-tertiary-foreground: #656871 !important;
+  --qs-tertiary-foreground: color-mix(in srgb, #000000 60%, #F9F9FB) !important;
   --qs-placeholder-foreground: #656871 !important;
   --qs-divider: #dedee3 !important;
   --qs-default-border: #8c8c94 !important;
@@ -473,7 +473,15 @@
 }</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trang chủ của Giang</title>
-<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='.9em' font-size='90'&gt;🏠&lt;/text&gt;&lt;/svg&gt;">
+<link rel="icon" type="image/png" href="icons/home-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/home-180.png">
+<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trang chủ">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
   :root {
     --bg: #f4f5f7; --card: #ffffff; --text: #1d2129; --muted: #6b7280;
@@ -828,6 +836,8 @@ $("import-file").onchange = async (e) => {
     location.reload();
   } catch { alert("File sao lưu không hợp lệ."); }
 };
+/* ---------- Cài như app (PWA) ---------- */
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 
 

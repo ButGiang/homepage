@@ -651,6 +651,7 @@ const CONFIG = {
     { name: "Giang's Vault", desc: "Danh sách phim, truyện, game", icon: "library", url: "https://media-vault-pjhl.onrender.com" },
     { name: "BodyFit", desc: "Số đo & size quần áo", icon: "shirt", url: "https://bodyfit-nh81.onrender.com" },
     { name: "Chi tiêu", desc: "Ghi chép & ngân sách tháng", icon: "wallet", url: "./chi-tieu/" },
+    { name: "Ngày quan trọng", desc: "Sinh nhật, kỷ niệm, ngày giỗ", icon: "calendar", url: "./ngay-quan-trong/" },
   ],
   links: [
     { name: "GitHub", url: "https://github.com/ButGiang" },
@@ -668,7 +669,7 @@ const CONFIG = {
 const $ = (id) => document.getElementById(id);
 const store = {
   get: (k, d) => { try { const v = localStorage.getItem("hp." + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
-  set: (k, v) => localStorage.setItem("hp." + k, JSON.stringify(v)),
+  set: (k, v) => { try { localStorage.setItem("hp." + k, JSON.stringify(v)); } catch {} },
 };
 
 /* ---------- Đồng hồ & lời chào ---------- */
@@ -687,6 +688,7 @@ tick(); setInterval(tick, 1000);
 const ICONS = {
   library: '<path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/>',
   shirt: '<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>',
+  calendar: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M12 19c-.3 0-3.4-1.9-3.4-3.8 0-1 .8-1.8 1.7-1.8.7 0 1.3.4 1.7 1 .4-.6 1-1 1.7-1 .9 0 1.7.8 1.7 1.8 0 1.9-3.1 3.8-3.4 3.8z"/>',
   wallet: '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
 };
 const svgIcon = (k) => `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
@@ -694,7 +696,7 @@ const svgIcon = (k) => `<svg viewBox="0 0 24 24" width="26" height="26" fill="no
 
 const appEls = CONFIG.apps.map((app) => {
   const a = document.createElement("a");
-  a.className = "card app " + (CONFIG.apps.length >= 3 ? "span-4" : "span-6"); a.href = app.url;
+  a.className = "card app " + (CONFIG.apps.length % 3 === 0 ? "span-4" : "span-6"); a.href = app.url;
   a.innerHTML = `<div class="icon"></div><div><div class="name"></div><div class="desc"></div>
     <div class="status"><span class="dot"></span><span class="st">Chưa kiểm tra</span></div></div>`;
   a.querySelector(".icon").innerHTML = ICONS[app.icon] ? svgIcon(app.icon) : app.icon;
@@ -837,7 +839,10 @@ $("import-file").onchange = async (e) => {
   } catch { alert("File sao lưu không hợp lệ."); }
 };
 /* ---------- Cài như app (PWA) ---------- */
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+// Trong khung xem trước / iframe, chỉ cần truy cập navigator.serviceWorker cũng có thể báo lỗi → bọc try
+try {
+  if ("serviceWorker" in navigator && window.isSecureContext) navigator.serviceWorker.register("sw.js").catch(() => {});
+} catch {}
 </script>
 
 

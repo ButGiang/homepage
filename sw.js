@@ -1,11 +1,12 @@
 // Service worker cho Trang chủ và Chi tiêu.
 // Trang luôn lấy bản mới nhất khi có mạng; chỉ dùng bản đã lưu khi mất mạng.
 // Sửa xong file nào thì không cần đổi gì ở đây. Chỉ tăng VERSION nếu thêm/bớt file trong PRECACHE.
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = `giang-${VERSION}`;
 const PRECACHE = [
   "./", "./manifest.webmanifest", "./icons/home-192.png",
   "./chi-tieu/", "./chi-tieu/manifest.webmanifest", "./icons/chi-tieu-192.png",
+  "./ngay-quan-trong/", "./ngay-quan-trong/manifest.webmanifest", "./icons/ngay-quan-trong-192.png",
 ];
 
 self.addEventListener("install", (e) => {
